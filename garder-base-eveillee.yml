@@ -22,8 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      SUPABASE_URL: https://inshdgnzkxyxwikeavul.supabase.co
-      SUPABASE_KEY: sb_publishable_FaD9aSyIdNxNY6aXe07N1w_ZeQ1W694
+      SUPABASE_URL: https://nyezbntqjwotrosznxml.supabase.co/
+      SUPABASE_KEY: sb_publishable_yN-NrBaj8eBdU5UslKamVQ_eR4Cjwws
     steps:
       - name: Réveiller la base
         run: |
