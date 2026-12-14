@@ -1,0 +1,2330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seimei · Examens</title>
+<meta name="description" content="Examens internes de la Seimei : passage d’observateur à infirmier.">
+<meta name="theme-color" content="#060d0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='13' fill='%23e5553e'/%3E%3Crect x='9' y='9' width='46' height='46' rx='9' fill='none' stroke='%23fff3ea' stroke-opacity='.6' stroke-width='2'/%3E%3Ctext x='32' y='44' font-size='32' text-anchor='middle' fill='%23fff3ea' font-family='serif'%3E%E5%8C%BB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Shippori+Mincho+B1:wght@500;700;800&family=Yuji+Syuku&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* Nuit sur le désert de Suna : vert du chakra médical, or du sable, vermillon des sceaux.
+   Une colonne centrale de 1160 px ; l'examen se joue sur deux colonnes (chrono | question). */
+:root {
+  --nuit: #060d0c;
+  --verre: rgba(12, 27, 24, .8);
+  --ligne: rgba(222, 196, 140, .13);
+  --ligne-forte: rgba(222, 196, 140, .3);
+  --papier: #efe7d4;
+  --papier-2: #c7c0ad;
+  --brume: #8fa39b;
+  --sable: #dcbb7c;
+  --chakra: #55e6b3;
+  --chakra-2: #1fb487;
+  --chakra-encre: #032219;
+  --vermillon: #e5553e;
+  --ambre: #e9b44c;
+  --ciel: #8cc4ff;
+  --triche: #c3a3ff;
+  --ok: #55e6b3;
+  --ko: #ff7a63;
+  --font-titre: "Shippori Mincho B1", "Yu Mincho", "Hiragino Mincho ProN", Georgia, serif;
+  --font-texte: "Zen Kaku Gothic New", "Yu Gothic", "Hiragino Sans", "Segoe UI", system-ui, sans-serif;
+  --font-pinceau: "Yuji Syuku", "Shippori Mincho B1", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --rayon: 18px;
+  --gouttiere-g: max(20px, env(safe-area-inset-left, 0px));
+  --gouttiere-d: max(20px, env(safe-area-inset-right, 0px));
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; background: var(--nuit); color: var(--papier); font: 400 16px/1.6 var(--font-texte); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--chakra); outline-offset: 3px; }
+::selection { background: rgba(85, 230, 179, .3); }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ── Ciel, dunes, sable ─────────────────────────────────────────── */
+.ciel { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 50% at 12% -5%, rgba(85, 230, 179, .11), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 88% 8%, rgba(220, 187, 124, .09), transparent 65%),
+    radial-gradient(ellipse 120% 55% at 50% 112%, rgba(220, 187, 124, .14), transparent 62%),
+    linear-gradient(180deg, #071311 0%, #070f0e 50%, #0a110f 100%); }
+.lune { position: absolute; top: 12vh; right: 9vw; width: 74px; height: 74px; border-radius: 50%; box-shadow: inset 15px -7px 0 0 rgba(244, 233, 206, .5); filter: drop-shadow(0 0 22px rgba(244, 233, 206, .22)); transform: rotate(-18deg); }
+.filigrane { position: absolute; right: -6vw; top: 4vh; font: 46vw/1 var(--font-pinceau); color: rgba(239, 231, 212, .026); transform: rotate(-8deg); user-select: none; }
+.dunes { position: absolute; left: 0; bottom: 0; width: 100%; height: 26vh; min-height: 150px; }
+.dune-loin { fill: rgba(220, 187, 124, .06); }
+.dune-milieu { fill: rgba(220, 187, 124, .045); }
+.dune-pres { fill: #070f0d; }
+.grain { position: absolute; inset: 0; opacity: .07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+#sable { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1; pointer-events: none; }
+body::after { content: ""; position: fixed; inset: 0; z-index: 40; pointer-events: none; box-shadow: inset 0 0 0 0 rgba(229, 85, 62, 0); transition: box-shadow .5s; }
+body.urgence::after { box-shadow: inset 0 0 160px 12px rgba(229, 85, 62, .2); }
+
+/* ── En-tête ────────────────────────────────────────────────────── */
+.bandeau { position: relative; z-index: 25; padding: 10px var(--gouttiere-d) 10px var(--gouttiere-g); text-align: center; font-size: .9rem; color: #f4d9a0; background: rgba(233, 180, 76, .12); border-bottom: 1px solid rgba(233, 180, 76, .3); }
+.tete { position: sticky; top: 0; z-index: 20; background: linear-gradient(180deg, rgba(6, 13, 12, .95), rgba(6, 13, 12, .78)); border-bottom: 1px solid var(--ligne); }
+.tete-int { max-width: 1160px; margin: 0 auto; padding: 14px var(--gouttiere-d) 14px var(--gouttiere-g); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
+.marque { display: flex; align-items: center; gap: 14px; border: 0; padding: 0; background: none; text-align: left; }
+.sceau { display: grid; place-items: center; width: 46px; height: 46px; flex: none; border-radius: 11px; background: var(--vermillon); color: #fff3ea; font: 28px/1 var(--font-pinceau); transform: rotate(-6deg);
+  box-shadow: inset 0 0 0 3px var(--vermillon), inset 0 0 0 4.5px rgba(255, 243, 234, .55), 0 8px 22px -8px rgba(229, 85, 62, .75); }
+.marque-txt { display: grid; gap: 4px; }
+.marque-nom { font: 800 1.42rem/1 var(--font-titre); letter-spacing: .16em; text-transform: uppercase; }
+.marque-sous { font-size: .64rem; font-weight: 700; letter-spacing: .32em; text-transform: uppercase; color: var(--sable); }
+.nav { display: flex; gap: 4px; padding: 5px; border: 1px solid var(--ligne); border-radius: 999px; background: rgba(11, 23, 21, .75); }
+.nav-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border: 0; border-radius: 999px; background: transparent; color: var(--brume); font-size: .92rem; font-weight: 700; transition: color .2s, background .2s, box-shadow .2s; }
+.nav-btn:hover { color: var(--papier); }
+.nav-btn[aria-current="page"] { color: var(--chakra-encre); background: linear-gradient(135deg, #7af3c8, var(--chakra) 45%, var(--chakra-2)); box-shadow: 0 0 26px -6px rgba(85, 230, 179, .75); }
+.nav-kanji { font: 1rem/1 var(--font-pinceau); }
+.en-cours { display: inline-flex; align-items: center; gap: 10px; font-size: .88rem; color: var(--papier-2); }
+.en-cours::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--vermillon); animation: signal 1.6s ease-out infinite; }
+@keyframes signal { 0% { box-shadow: 0 0 0 0 rgba(229, 85, 62, .7); } 100% { box-shadow: 0 0 0 10px rgba(229, 85, 62, 0); } }
+.en-examen .nav { display: none; }
+
+/* ── Page ───────────────────────────────────────────────────────── */
+main { position: relative; z-index: 2; max-width: 1160px; min-height: calc(100vh - 160px); margin: 0 auto; padding: clamp(28px, 6vw, 72px) var(--gouttiere-d) 96px var(--gouttiere-g); }
+.vue { animation: apparait .55s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes apparait { from { opacity: 0; transform: translateY(14px); } }
+.surtitre { display: inline-flex; align-items: center; gap: 12px; font-size: .72rem; font-weight: 700; letter-spacing: .32em; text-transform: uppercase; color: var(--sable); }
+.surtitre::before { content: ""; width: 34px; height: 1px; background: linear-gradient(90deg, transparent, var(--sable)); }
+.carte { position: relative; padding: clamp(22px, 4vw, 42px); border: 1px solid var(--ligne); border-radius: var(--rayon); background: linear-gradient(180deg, rgba(17, 37, 33, .88), rgba(8, 19, 17, .92)); box-shadow: 0 34px 90px -46px #000, inset 0 1px 0 rgba(255, 255, 255, .03); }
+.coins::before, .coins::after { content: ""; position: absolute; width: 22px; height: 22px; border: 1px solid var(--sable); opacity: .5; pointer-events: none; }
+.coins::before { top: 10px; left: 10px; border-right: 0; border-bottom: 0; border-top-left-radius: 7px; }
+.coins::after { right: 10px; bottom: 10px; border-left: 0; border-top: 0; border-bottom-right-radius: 7px; }
+.note { font-size: .88rem; color: var(--brume); }
+.erreur { color: var(--ko); font-size: .92rem; font-weight: 700; }
+
+/* ── Boutons et champs ──────────────────────────────────────────── */
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 12px 26px; overflow: hidden; border: 1px solid transparent; border-radius: 12px; font-weight: 700; letter-spacing: .02em; transition: transform .15s, box-shadow .2s, border-color .2s, opacity .2s; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-chakra { color: var(--chakra-encre); background: linear-gradient(135deg, #7af3c8, var(--chakra) 40%, var(--chakra-2)); box-shadow: 0 0 0 1px rgba(85, 230, 179, .35), 0 14px 34px -14px rgba(85, 230, 179, .8); }
+.btn-chakra::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, .5) 45%, transparent 62%); transform: translateX(-120%); transition: transform .8s; }
+.btn-chakra:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(85, 230, 179, .55), 0 18px 46px -14px rgba(85, 230, 179, 1); }
+.btn-chakra:not(:disabled):hover::after { transform: translateX(120%); }
+.btn-large { min-height: 58px; padding-inline: 34px; font-size: 1.05rem; }
+.btn-sobre { color: var(--papier); background: rgba(16, 35, 32, .6); border-color: var(--ligne-forte); }
+.btn-sobre:not(:disabled):hover { border-color: var(--sable); }
+.btn-danger { color: var(--ko); background: transparent; border-color: rgba(255, 122, 99, .45); }
+.btn-danger.plein { color: #200704; background: var(--ko); }
+.fleche { transition: transform .2s; }
+.btn:not(:disabled):hover .fleche { transform: translateX(4px); }
+.champ { position: relative; display: block; }
+.champ input { width: 100%; padding: 24px 16px 10px; border: 1px solid var(--ligne-forte); border-radius: 12px; background: rgba(6, 13, 12, .65); font-size: 1.05rem; transition: border-color .2s, box-shadow .2s; }
+.champ span { position: absolute; left: 17px; top: 17px; color: var(--brume); pointer-events: none; transform-origin: left top; transition: transform .18s, color .18s; }
+.champ input:focus { outline: none; border-color: var(--chakra); box-shadow: 0 0 0 4px rgba(85, 230, 179, .12), 0 0 34px -12px rgba(85, 230, 179, .7); }
+.champ input:focus + span, .champ input:not(:placeholder-shown) + span { transform: translateY(-11px) scale(.74); color: var(--sable); }
+
+/* ── Accueil ────────────────────────────────────────────────────── */
+.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: center; gap: clamp(24px, 5vw, 64px); }
+.hero-titre { margin-top: 20px; font: 800 clamp(2.7rem, 6.6vw, 5.2rem)/1.02 var(--font-titre); letter-spacing: -.01em; }
+.hero-titre em { font-style: normal; color: transparent; background: linear-gradient(115deg, var(--papier) 5%, var(--sable) 55%, #f6dca6 95%); -webkit-background-clip: text; background-clip: text; }
+.parcours { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 24px; }
+.grade { padding: 7px 14px; border: 1px solid var(--ligne-forte); border-radius: 8px; font-size: .78rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--papier-2); }
+.grade.vise { color: var(--chakra); border-color: rgba(85, 230, 179, .55); background: rgba(85, 230, 179, .08); box-shadow: 0 0 30px -10px rgba(85, 230, 179, .8); }
+.trait { position: relative; width: 56px; height: 1px; background: linear-gradient(90deg, var(--ligne-forte), var(--chakra)); }
+.trait::after { content: ""; position: absolute; right: -2px; top: -4px; border: 4.5px solid transparent; border-right: 0; border-left-color: var(--chakra); }
+.hero-lead { max-width: 34rem; margin-top: 26px; font-size: 1.08rem; color: var(--papier-2); }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 36px; }
+.embleme { position: relative; justify-self: center; width: min(100%, 460px); aspect-ratio: 1; }
+.embleme svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.emb-lent { transform-origin: 200px 200px; animation: tourne 140s linear infinite; }
+.emb-inverse { transform-origin: 200px 200px; animation: tourne 90s linear infinite reverse; }
+.emb-orbite { transform-origin: 200px 200px; animation: tourne 18s linear infinite; }
+.emb-halo { transform-origin: 200px 200px; animation: respire 7s ease-in-out infinite; }
+.emb-texte { font: 600 13px var(--font-titre); letter-spacing: 4px; fill: rgba(220, 187, 124, .7); }
+.emb-sceau { font: 92px var(--font-pinceau); fill: #fff3ea; }
+@keyframes tourne { to { transform: rotate(360deg); } }
+@keyframes respire { 50% { opacity: .6; transform: scale(1.06); } }
+.faits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: clamp(48px, 8vw, 92px) 0 0; padding: 0; list-style: none; overflow: hidden; border: 1px solid var(--ligne); border-radius: var(--rayon); background: var(--verre); }
+.faits li { display: grid; gap: 8px; padding: 26px 24px; border-left: 1px solid var(--ligne); }
+.faits li:first-child { border-left: 0; }
+.faits strong { font: 800 clamp(2.1rem, 4vw, 2.9rem)/1 var(--font-titre); }
+.faits strong small { margin-left: 3px; font-size: .5em; color: var(--sable); }
+.faits li > span { font-size: .74rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--brume); }
+.faits .rouge strong { color: var(--vermillon); }
+.regles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.regle { position: relative; overflow: hidden; padding: 26px 24px 24px; border: 1px solid var(--ligne); border-radius: var(--rayon); background: linear-gradient(180deg, rgba(16, 35, 32, .78), rgba(9, 21, 19, .78)); }
+.regle-kanji { position: absolute; right: 16px; top: 4px; font: 70px/1 var(--font-pinceau); color: rgba(220, 187, 124, .13); }
+.regle h3 { margin-bottom: 8px; font: 700 1.16rem/1.3 var(--font-titre); }
+.regle p { position: relative; font-size: .95rem; color: var(--papier-2); }
+.regle.rouge .regle-kanji { color: rgba(229, 85, 62, .22); }
+.regle.rouge h3 { color: #ffb6a8; }
+
+/* ── Identité ───────────────────────────────────────────────────── */
+.identite { max-width: 640px; margin: 0 auto; }
+.identite h2 { margin: 16px 0 6px; font: 800 clamp(1.9rem, 4.4vw, 2.5rem)/1.15 var(--font-titre); }
+.champs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 28px 0 20px; }
+.avertissement { display: flex; align-items: flex-start; gap: 14px; padding: 16px 18px; border: 1px solid rgba(233, 180, 76, .26); border-radius: 12px; background: rgba(233, 180, 76, .07); font-size: .93rem; color: var(--papier-2); }
+.avertissement b { color: var(--papier); }
+.avertissement-kanji { font: 1.7rem/1 var(--font-pinceau); color: var(--ambre); }
+.identite .erreur { margin-top: 16px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+
+/* ── Compte à rebours ───────────────────────────────────────────── */
+.decompte { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 20px; background: radial-gradient(circle at 50% 50%, rgba(85, 230, 179, .16), transparent 58%), rgba(4, 9, 8, .97); }
+.decompte-int { display: grid; justify-items: center; gap: 12px; text-align: center; }
+.decompte-txt { font-size: .78rem; font-weight: 700; letter-spacing: .42em; text-transform: uppercase; color: var(--sable); }
+.decompte-n { font: 800 clamp(7rem, 24vw, 12rem)/1 var(--font-titre); text-shadow: 0 0 50px rgba(85, 230, 179, .55); }
+.decompte-n.tic { animation: tic .8s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes tic { from { opacity: 0; transform: scale(1.7); filter: blur(8px); } 40% { opacity: 1; transform: scale(1); filter: blur(0); } to { opacity: .2; transform: scale(.86); } }
+.decompte-nom { color: var(--papier-2); }
+
+/* ── Examen ─────────────────────────────────────────────────────── */
+.examen { display: grid; grid-template-columns: 250px minmax(0, 1fr); align-items: start; gap: clamp(20px, 3.4vw, 44px); }
+.cote { position: sticky; top: calc(var(--haut-tete, 76px) + 28px); display: grid; justify-items: center; gap: 22px; text-align: center; }
+.chrono { position: relative; width: 220px; aspect-ratio: 1; }
+.chrono svg { display: block; width: 100%; height: 100%; overflow: visible; transform: rotate(-90deg); }
+.chrono-fond { fill: rgba(6, 13, 12, .75); stroke: rgba(222, 196, 140, .1); stroke-width: 5; }
+.chrono-graduation { fill: none; stroke: rgba(222, 196, 140, .35); stroke-width: 4; stroke-dasharray: 1 9.12; }
+.chrono-arc { fill: none; stroke: var(--chakra); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 326.73; filter: drop-shadow(0 0 6px rgba(85, 230, 179, .85)); transition: stroke .3s; }
+.chrono-centre { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; }
+.chrono-s { font: 800 4.4rem/1 var(--font-titre); font-variant-numeric: tabular-nums; }
+.chrono-unite { margin-top: 6px; font-size: .66rem; font-weight: 700; letter-spacing: .32em; text-transform: uppercase; color: var(--brume); }
+.chrono.urgent .chrono-arc { stroke: var(--vermillon); filter: drop-shadow(0 0 9px rgba(229, 85, 62, .95)); }
+.chrono.urgent .chrono-s { color: #ff9c88; animation: battement 1s ease-in-out infinite; }
+@keyframes battement { 50% { transform: scale(1.08); } }
+.compteur { display: grid; gap: 6px; }
+.compteur-lib { font-size: .68rem; font-weight: 700; letter-spacing: .32em; text-transform: uppercase; color: var(--sable); }
+.compteur-nb { font: 800 1.7rem/1 var(--font-titre); }
+.compteur-nb small { font: 500 .95rem var(--font-texte); color: var(--brume); }
+.progression { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 220px; margin: 0; padding: 0; list-style: none; }
+.progression li { width: 9px; height: 9px; border: 1px solid var(--ligne-forte); transform: rotate(45deg); transition: background .3s, box-shadow .3s, border-color .3s; }
+.progression li.elim { border-color: rgba(229, 85, 62, .75); }
+.progression li.fait { border-color: transparent; background: rgba(85, 230, 179, .55); }
+.progression li.actuel { border-color: transparent; background: var(--sable); box-shadow: 0 0 12px rgba(220, 187, 124, .85); }
+.carte-q { padding: clamp(24px, 4vw, 46px); -webkit-user-select: none; user-select: none; }
+.carte-q.entree { animation: entree .38s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes entree { from { opacity: 0; transform: translateX(28px); } }
+.q-tete { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; min-height: 32px; margin-bottom: 18px; }
+.badge-elim { display: inline-flex; align-items: center; gap: 9px; padding: 4px 12px 4px 5px; border: 1px solid rgba(229, 85, 62, .55); border-radius: 8px; background: rgba(229, 85, 62, .13); color: #ffb3a4; font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }
+.badge-sceau { display: grid; place-items: center; width: 23px; height: 23px; border-radius: 5px; background: var(--vermillon); color: #fff3ea; font: 14px/1 var(--font-pinceau); letter-spacing: 0; }
+.q-theme { font-size: .72rem; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--sable); }
+.q-flash { margin-left: auto; padding: 4px 11px; border-radius: 999px; background: rgba(233, 180, 76, .13); color: var(--ambre); font-size: .8rem; font-weight: 700; }
+.q-texte { margin-bottom: 28px; font: 700 clamp(1.35rem, 2.7vw, 1.9rem)/1.35 var(--font-titre); text-wrap: pretty; }
+.options { display: grid; gap: 12px; }
+.option { display: grid; grid-template-columns: 46px minmax(0, 1fr); align-items: center; gap: 16px; width: 100%; padding: 13px 18px 13px 13px; border: 1px solid var(--ligne); border-radius: 14px; background: rgba(6, 13, 12, .55); text-align: left; font-size: 1.04rem; line-height: 1.45; transition: border-color .18s, background .18s, transform .18s, box-shadow .18s; }
+.option:hover { border-color: rgba(85, 230, 179, .45); background: rgba(16, 40, 34, .6); transform: translateX(4px); }
+.option[aria-checked="true"] { border-color: var(--chakra); background: linear-gradient(90deg, rgba(85, 230, 179, .19), rgba(85, 230, 179, .04) 72%); box-shadow: 0 0 0 1px rgba(85, 230, 179, .4), 0 0 38px -10px rgba(85, 230, 179, .75); }
+.option-lettre { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid var(--ligne-forte); border-radius: 11px; font: 700 1.1rem/1 var(--font-titre); color: var(--sable); transition: background .18s, color .18s, border-color .18s; }
+.option[aria-checked="true"] .option-lettre { border-color: transparent; background: var(--chakra); color: var(--chakra-encre); }
+.option-texte { min-width: 0; overflow-wrap: anywhere; }
+.q-pied { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 28px; }
+.aide { font-size: .82rem; color: var(--brume); }
+.aide kbd { padding: 1px 6px; border: 1px solid var(--ligne-forte); border-radius: 5px; font: 500 .76rem var(--font-mono); color: var(--papier-2); }
+
+/* ── Envoi et fin ───────────────────────────────────────────────── */
+.envoi { display: grid; justify-items: center; gap: 14px; max-width: 520px; margin: 8vh auto 0; text-align: center; }
+.envoi h2 { font: 700 1.6rem/1.3 var(--font-titre); }
+.roue { width: 72px; height: 72px; margin-bottom: 8px; border: 2px solid rgba(85, 230, 179, .15); border-top-color: var(--chakra); border-radius: 50%; box-shadow: 0 0 34px -8px rgba(85, 230, 179, .7); animation: tourne 1s linear infinite; }
+.fin { display: grid; justify-items: center; gap: 14px; max-width: 640px; margin: 3vh auto 0; text-align: center; }
+.tampon { position: relative; display: grid; place-items: center; width: 132px; height: 132px; margin-bottom: 12px; border-radius: 20px; background: var(--vermillon); color: #fff3ea; font: 84px/1 var(--font-pinceau); transform: rotate(-8deg);
+  box-shadow: inset 0 0 0 4px var(--vermillon), inset 0 0 0 6px rgba(255, 243, 234, .55), 0 22px 54px -18px rgba(229, 85, 62, .85); animation: tampon .75s cubic-bezier(.2, 1.5, .4, 1) both; }
+.tampon::after { content: ""; position: absolute; inset: -16px; border: 2px solid rgba(229, 85, 62, .6); border-radius: 30px; animation: onde 1s .3s ease-out both; }
+@keyframes tampon { from { opacity: 0; transform: scale(2.4) rotate(-26deg); filter: blur(4px); } 60% { opacity: 1; transform: scale(.94) rotate(-6deg); filter: blur(0); } }
+@keyframes onde { from { opacity: .9; transform: scale(.85); } to { opacity: 0; transform: scale(1.5); } }
+.fin h2 { font: 800 clamp(2rem, 5vw, 2.8rem)/1.15 var(--font-titre); }
+.elimine h2 { color: #ffb6a8; }
+.elimine .surtitre { color: #ff9c88; }
+.elimine .surtitre::before { background: linear-gradient(90deg, transparent, #ff9c88); }
+.q-verif { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; border-radius: inherit; background: rgba(6, 13, 12, .88); text-align: center; font-weight: 700; }
+.q-verif .roue { width: 54px; height: 54px; margin: 0; }
+.fin-message { max-width: 32rem; color: var(--papier-2); }
+.fin-resultat { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 14px; font-weight: 700; }
+.ref { font-size: .86rem; color: var(--brume); }
+.ref code { margin-left: 6px; padding: 3px 9px; border: 1px solid var(--ligne); border-radius: 6px; background: rgba(220, 187, 124, .08); color: var(--sable); font: 500 .85rem var(--font-mono); }
+
+/* ── Gérance : sceau ────────────────────────────────────────────── */
+.verrou { display: grid; justify-items: center; gap: 14px; max-width: 520px; margin: 2vh auto 0; text-align: center; }
+.verrou .champ { width: 100%; margin-top: 8px; }
+.verrou h2 { font: 800 clamp(1.9rem, 4.4vw, 2.5rem)/1.2 var(--font-titre); }
+.verrou p { color: var(--papier-2); }
+.verrou .btn { width: 100%; margin-top: 4px; }
+.fuin { position: relative; display: grid; place-items: center; width: 124px; height: 124px; margin-bottom: 6px; }
+.fuin::before { content: ""; position: absolute; inset: 0; border: 1px dashed rgba(220, 187, 124, .55); border-radius: 50%; animation: tourne 30s linear infinite; }
+.fuin::after { content: ""; position: absolute; inset: 15px; border: 1px solid rgba(85, 230, 179, .45); border-radius: 50%; box-shadow: 0 0 44px -8px rgba(85, 230, 179, .65), inset 0 0 30px -10px rgba(85, 230, 179, .55); }
+.fuin span { font: 58px/1 var(--font-pinceau); color: var(--sable); text-shadow: 0 0 26px rgba(220, 187, 124, .55); }
+.verrou.brise .fuin { animation: brise .5s ease-in forwards; }
+@keyframes brise { to { opacity: 0; transform: scale(1.6) rotate(24deg); filter: blur(6px); } }
+
+/* ── Gérance : tableau ──────────────────────────────────────────── */
+.g-tete { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 26px; }
+.g-titre { margin-top: 12px; font: 800 clamp(1.9rem, 4.4vw, 2.7rem)/1.1 var(--font-titre); }
+.g-sous { margin-top: 8px; font-size: .94rem; color: var(--papier-2); }
+.g-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.maj { font-size: .8rem; color: var(--brume); }
+#g-erreur { margin-bottom: 14px; }
+.stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+.stat { display: grid; gap: 8px; padding: 18px 18px 16px; border: 1px solid var(--ligne); border-radius: 14px; background: rgba(12, 26, 23, .8); text-align: left; transition: border-color .2s, transform .2s, box-shadow .2s; }
+.stat:hover { border-color: var(--ligne-forte); transform: translateY(-2px); }
+.stat[aria-pressed="true"] { border-color: var(--teinte); box-shadow: inset 0 0 0 1px var(--teinte), 0 0 32px -14px var(--teinte); }
+.stat-lib { display: inline-flex; align-items: center; gap: 8px; font-size: .7rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--brume); }
+.stat-lib::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--teinte); box-shadow: 0 0 10px var(--teinte); }
+.stat-nb { font: 800 2.3rem/1 var(--font-titre); }
+.t-tous { --teinte: var(--sable); }
+.t-reussi { --teinte: var(--ok); }
+.t-echoue { --teinte: var(--ambre); }
+.t-elimine { --teinte: var(--ko); }
+.t-encours { --teinte: var(--ciel); }
+.t-interrompu { --teinte: var(--brume); }
+.t-triche { --teinte: var(--triche); }
+.graphes { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; margin-bottom: 30px; }
+.graphe { padding: 22px 22px 18px; }
+.graphe-tete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; margin-bottom: 14px; }
+.graphe h3 { font: 700 1.06rem/1.3 var(--font-titre); }
+.taux { font: 800 1.9rem/1 var(--font-titre); color: var(--chakra); }
+.taux small { margin-left: 6px; font: 700 .68rem var(--font-texte); letter-spacing: .16em; text-transform: uppercase; color: var(--brume); }
+.histo { display: block; width: 100%; height: auto; }
+.histo .base { stroke: var(--ligne-forte); }
+.histo .barre { fill: rgba(220, 187, 124, .55); }
+.histo .barre-ok { fill: var(--chakra); }
+.histo .seuil { stroke: var(--vermillon); stroke-dasharray: 4 4; }
+.histo text { font: 600 11px var(--font-mono); fill: var(--brume); text-anchor: middle; }
+.histo .val { fill: var(--papier); }
+.histo .seuil-txt { fill: #ff9c88; text-anchor: start; }
+.vide-graphe { padding: 36px 8px; text-align: center; font-size: .92rem; color: var(--brume); }
+.ratees { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.ratee { display: grid; gap: 7px; }
+.ratee-q { display: -webkit-box; overflow: hidden; font-size: .9rem; line-height: 1.4; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.ratee-ligne { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; font: 600 .78rem var(--font-mono); color: var(--brume); }
+.jauge { height: 6px; overflow: hidden; border-radius: 999px; background: rgba(222, 196, 140, .12); }
+.jauge i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--ambre), var(--ko)); }
+.liste-tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.liste-tete h3 { font: 700 1.35rem/1.2 var(--font-titre); }
+.recherche { width: min(100%, 360px); padding: 12px 16px 12px 42px; border: 1px solid var(--ligne-forte); border-radius: 12px;
+  background: rgba(6, 13, 12, .65) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238fa39b' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 14px center / 17px; }
+.recherche:focus { outline: none; border-color: var(--chakra); box-shadow: 0 0 0 4px rgba(85, 230, 179, .12); }
+.liste { display: grid; gap: 10px; }
+.vide { padding: 48px 18px; border: 1px dashed var(--ligne-forte); border-radius: 14px; text-align: center; color: var(--brume); }
+.passage { overflow: hidden; border: 1px solid var(--ligne); border-radius: 14px; background: rgba(11, 24, 21, .82); transition: border-color .2s; }
+.passage:hover, .passage.ouvert { border-color: var(--ligne-forte); }
+.p-ligne { display: grid; grid-template-columns: 44px minmax(0, 1fr) 84px 56px 112px 96px 20px 16px; align-items: center; gap: 14px; width: 100%; padding: 14px 18px; border: 0; background: transparent; text-align: left; }
+.p-avatar { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid currentColor; border-radius: 11px; background: rgba(6, 13, 12, .5); color: var(--teinte); font: 700 .95rem/1 var(--font-titre); }
+.p-qui { min-width: 0; }
+.p-qui strong { display: block; overflow-wrap: anywhere; }
+.p-qui small { display: block; font-size: .8rem; color: var(--brume); }
+.p-score { font: 800 1.45rem/1 var(--font-titre); font-variant-numeric: tabular-nums; }
+.p-score small { font: 500 .8rem var(--font-texte); color: var(--brume); }
+.p-elim { display: inline-flex; gap: 8px; padding-left: 2px; }
+.p-elim i { width: 10px; height: 10px; background: var(--ok); box-shadow: 0 0 8px var(--ok); transform: rotate(45deg); }
+.p-elim i.ko { background: var(--ko); box-shadow: 0 0 8px var(--ko); }
+.pill { justify-self: start; padding: 5px 12px; border: 1px solid rgba(222, 196, 140, .25); border-radius: 999px; background: rgba(222, 196, 140, .08); color: var(--teinte); font-size: .78rem; font-weight: 700; white-space: nowrap; }
+.pill.t-reussi { border-color: rgba(85, 230, 179, .4); background: rgba(85, 230, 179, .1); }
+.pill.t-echoue { border-color: rgba(233, 180, 76, .4); background: rgba(233, 180, 76, .1); }
+.pill.t-elimine { border-color: rgba(255, 122, 99, .45); background: rgba(255, 122, 99, .1); }
+.pill.t-encours { border-color: rgba(140, 196, 255, .4); background: rgba(140, 196, 255, .1); }
+.pill.t-triche { border-color: rgba(195, 163, 255, .5); background: rgba(195, 163, 255, .12); }
+.pill-decide { margin-left: 6px; opacity: .8; }
+.p-duree { font: 500 .84rem var(--font-mono); color: var(--brume); }
+.p-alerte { font-size: 1.05rem; color: var(--ambre); }
+.chevron { color: var(--brume); transition: transform .2s; }
+.p-ligne[aria-expanded="true"] .chevron { transform: rotate(90deg); }
+.saut { display: none; }
+.p-detail { display: grid; gap: 18px; padding: 20px 18px 18px; border-top: 1px solid var(--ligne); background: rgba(6, 13, 12, .45); }
+.meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px 18px; margin: 0; }
+.meta dt { font-size: .66rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--sable); }
+.meta dd { margin: 4px 0 0; font-variant-numeric: tabular-nums; }
+.meta code { font: 500 .88rem var(--font-mono); color: var(--papier); }
+.alerte { display: flex; gap: 10px; padding: 12px 14px; border: 1px solid rgba(233, 180, 76, .3); border-radius: 10px; background: rgba(233, 180, 76, .08); color: #f4d9a0; font-size: .9rem; }
+.themes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.themes-lib { margin-right: 4px; font-size: .66rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--sable); }
+.theme-chip { padding: 5px 12px; border: 1px solid var(--ligne); border-radius: 999px; background: rgba(16, 35, 32, .6); font-size: .82rem; }
+.theme-chip b { font-family: var(--font-mono); color: var(--ok); }
+.theme-chip.faible b { color: var(--ko); }
+.reponses { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.rep { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 4px 12px; padding: 12px 14px; border: 1px solid var(--ligne); border-radius: 10px; background: rgba(11, 24, 21, .75); }
+.rep-num { grid-row: span 4; font: 600 .86rem/1.7 var(--font-mono); color: var(--brume); }
+.rep-tete { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.rep-tete .badge-elim { padding: 2px 8px; font-size: .6rem; }
+.rep-tete .q-theme { font-size: .64rem; }
+.rep-temps { margin-left: auto; font: 500 .74rem var(--font-mono); color: var(--brume); }
+.rep-q { font-weight: 700; }
+.rep-r { display: flex; gap: 8px; }
+.rep-ok .rep-r { color: var(--ok); }
+.rep-ko .rep-r { color: var(--ko); }
+.rep-vide .rep-r { color: var(--brume); }
+.rep-bonne { font-size: .88rem; color: var(--papier-2); }
+.rep-bonne strong { color: var(--ok); }
+.detail-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; }
+.confirmer { margin-right: auto; font-weight: 700; color: var(--ko); }
+
+/* ── Gérance : liste rangée par résultat, « Triche ? », décision ── */
+.liste.groupee { gap: 28px; }
+.groupe { display: grid; gap: 10px; }
+.groupe-tete { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; width: 100%; padding: 4px 2px; border: 0; background: none; text-align: left; }
+.groupe-tete::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--teinte); box-shadow: 0 0 12px var(--teinte); }
+.groupe-titre { font: 700 1.12rem/1.2 var(--font-titre); }
+.groupe-nb { min-width: 30px; padding: 1px 9px; border: 1px solid color-mix(in srgb, var(--teinte) 50%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--teinte) 12%, transparent); font: 600 .8rem/1.5 var(--font-mono); color: var(--teinte); text-align: center; }
+.groupe-aide { font-size: .82rem; color: var(--brume); }
+.groupe-trait { flex: 1 1 40px; height: 1px; background: linear-gradient(90deg, var(--ligne-forte), transparent); }
+.groupe-tete .chevron { font-size: 1.2rem; line-height: 1; }
+.groupe-tete[aria-expanded="true"] .chevron { transform: rotate(90deg); }
+.groupe-tete:hover .groupe-titre, .groupe-tete:hover .chevron { color: var(--papier); }
+.groupe-corps { display: grid; gap: 10px; }
+.alerte.triche { border-color: rgba(195, 163, 255, .38); background: rgba(195, 163, 255, .09); color: #e6dbff; }
+.alerte.triche strong { color: var(--triche); }
+.decision { display: grid; gap: 14px; padding: 16px; border: 1px solid var(--ligne-forte); border-radius: 12px; background: rgba(12, 26, 23, .72); }
+.decision-tete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; }
+.decision-tete h4 { margin: 0; font: 700 1.02rem/1.3 var(--font-titre); }
+.decision .segment::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--teinte); box-shadow: 0 0 8px var(--teinte); }
+.decision .segment:hover { color: var(--papier); border-color: var(--ligne-forte); }
+.decision .segment[aria-pressed="true"] { border-color: var(--teinte); background: color-mix(in srgb, var(--teinte) 13%, rgba(12, 26, 23, .8)); color: var(--papier); box-shadow: 0 0 26px -12px var(--teinte); }
+.decision-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.decision-motif { flex: 1 1 260px; }
+.decision-statut { font-size: .88rem; font-weight: 700; color: var(--ok); }
+.decision-statut:empty { display: none; }
+.decision-statut.ko { color: var(--ko); }
+.rep-sortie { padding: 2px 9px; border: 1px solid rgba(233, 180, 76, .45); border-radius: 999px; background: rgba(233, 180, 76, .1); color: #f4d9a0; font-size: .7rem; font-weight: 700; }
+.rep.rep-quittee { box-shadow: inset 3px 0 0 var(--ambre); }
+
+/* ── Gérance : onglets, réponses détaillées, banque de questions ── */
+.g-onglets { display: flex; flex-wrap: wrap; gap: 6px; width: fit-content; max-width: 100%; margin: -4px 0 24px; padding: 5px; border: 1px solid var(--ligne); border-radius: 14px; background: rgba(11, 23, 21, .78); }
+.g-onglet { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border: 0; border-radius: 10px; background: transparent; color: var(--brume); font-weight: 700; transition: color .2s, background .2s; }
+.g-onglet:hover { color: var(--papier); }
+.g-onglet[aria-selected="true"] { color: var(--papier); background: rgba(220, 187, 124, .14); box-shadow: inset 0 0 0 1px rgba(220, 187, 124, .42); }
+.btn.petit { min-height: 38px; padding: 6px 14px; font-size: .85rem; }
+.rep-verdict { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.rep-ok .rep-verdict { color: var(--ok); }
+.rep-ko .rep-verdict { color: var(--ko); }
+.rep-vide .rep-verdict { color: var(--brume); }
+.rep-options { display: grid; gap: 6px; margin: 6px 0 0; padding: 0; list-style: none; }
+.rep-option { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 7px 10px; border: 1px solid var(--ligne); border-radius: 9px; font-size: .92rem; color: var(--papier-2); }
+.rep-lettre { display: grid; place-items: center; width: 26px; height: 26px; border: 1px solid var(--ligne-forte); border-radius: 7px; font: 700 .8rem/1 var(--font-titre); color: var(--sable); }
+.rep-texte { min-width: 0; overflow-wrap: anywhere; }
+.rep-tag { font-size: .72rem; font-weight: 700; white-space: nowrap; }
+.rep-option.bonne { border-color: rgba(85, 230, 179, .5); background: rgba(85, 230, 179, .08); color: var(--papier); }
+.rep-option.bonne .rep-lettre { border-color: transparent; background: var(--chakra); color: var(--chakra-encre); }
+.rep-option.bonne .rep-tag { color: var(--ok); }
+.rep-option.choisie:not(.bonne) { border-color: rgba(255, 122, 99, .55); background: rgba(255, 122, 99, .09); color: var(--papier); }
+.rep-option.choisie:not(.bonne) .rep-lettre { border-color: transparent; background: var(--ko); color: #200704; }
+.rep-option.choisie:not(.bonne) .rep-tag { color: var(--ko); }
+.b-tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.segments { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.segment { display: inline-flex; align-items: center; gap: 9px; padding: 9px 16px; border: 1px solid var(--ligne); border-radius: 999px; background: rgba(12, 26, 23, .8); color: var(--papier-2); font-size: .9rem; font-weight: 700; }
+.segment b { font: 600 .82rem var(--font-mono); color: var(--sable); }
+.segment[aria-pressed="true"] { border-color: var(--sable); color: var(--papier); box-shadow: 0 0 26px -12px var(--sable); }
+.segment.rouge[aria-pressed="true"] { border-color: var(--vermillon); box-shadow: 0 0 26px -12px var(--vermillon); }
+.segment.rouge b { color: #ff9c88; }
+.b-statut { margin-bottom: 12px; font-weight: 700; color: var(--ok); }
+#b-alerte { margin-bottom: 14px; }
+.b-filtres { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.b-themes { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--ligne); border-radius: 999px; background: transparent; color: var(--brume); font-size: .82rem; font-weight: 700; }
+.chip:hover { color: var(--papier); border-color: var(--ligne-forte); }
+.chip b { font: 600 .74rem var(--font-mono); }
+.chip[aria-pressed="true"] { border-color: transparent; background: var(--chakra); color: var(--chakra-encre); }
+.banque { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.banque .vide { grid-column: 1 / -1; }
+.qc { display: grid; align-content: start; gap: 10px; padding: 18px; border: 1px solid var(--ligne); border-radius: 14px; background: rgba(11, 24, 21, .84); }
+.qc.inactive { opacity: .62; border-style: dashed; }
+.qc-tete { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.qc-tete .badge-elim { padding: 2px 8px; font-size: .6rem; }
+.qc-tete .q-theme { font-size: .66rem; }
+.qc-tete .pill { padding: 2px 9px; font-size: .7rem; }
+.qc-id { padding: 2px 8px; border: 1px solid var(--ligne-forte); border-radius: 6px; font: 600 .78rem var(--font-mono); color: var(--sable); }
+.qc-stat { margin-left: auto; font: 500 .72rem var(--font-mono); color: var(--brume); }
+.qc-texte { font: 700 1.05rem/1.4 var(--font-titre); }
+.qc-choix { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; font-size: .9rem; color: var(--papier-2); }
+.qc-choix li { display: flex; gap: 8px; }
+.qc-choix li > span:first-child { flex: none; width: 1em; }
+.qc-choix li.ok { color: var(--ok); font-weight: 700; }
+.qc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-top: 10px; border-top: 1px solid var(--ligne); }
+.lien { padding: 4px 0; border: 0; background: none; color: var(--sable); font-size: .86rem; font-weight: 700; }
+.lien:hover { color: var(--papier); text-decoration: underline; text-underline-offset: 3px; }
+.lien:disabled { opacity: .5; cursor: wait; }
+.lien.danger { color: var(--ko); }
+.qc-confirmer { flex-basis: 100%; font-size: .88rem; font-weight: 700; color: var(--ko); }
+.editeur { display: grid; gap: 16px; margin-bottom: 18px; }
+.editeur-tete { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.editeur-tete h3 { font: 700 1.35rem/1.2 var(--font-titre); }
+.ed-type { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ed-radio { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border: 1px solid var(--ligne-forte); border-radius: 12px; background: rgba(6, 13, 12, .55); cursor: pointer; }
+.ed-radio input { margin-top: 4px; accent-color: var(--chakra); }
+.ed-radio.rouge input { accent-color: var(--vermillon); }
+.ed-radio > span { display: grid; gap: 2px; font-weight: 700; }
+.ed-radio small { font-size: .8rem; font-weight: 400; color: var(--brume); }
+.ed-radio:has(input:checked) { border-color: var(--chakra); box-shadow: inset 0 0 0 1px rgba(85, 230, 179, .35); }
+.ed-radio.rouge:has(input:checked) { border-color: var(--vermillon); box-shadow: inset 0 0 0 1px rgba(229, 85, 62, .35); }
+.ed-grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ed-large { grid-column: 1 / -1; }
+.champ textarea { display: block; width: 100%; min-height: 86px; padding: 26px 16px 10px; border: 1px solid var(--ligne-forte); border-radius: 12px; background: rgba(6, 13, 12, .65); font: inherit; font-size: 1.02rem; line-height: 1.45; resize: vertical; transition: border-color .2s, box-shadow .2s; }
+.champ textarea:focus { outline: none; border-color: var(--chakra); box-shadow: 0 0 0 4px rgba(85, 230, 179, .12), 0 0 34px -12px rgba(85, 230, 179, .7); }
+.champ textarea:focus + span, .champ textarea:not(:placeholder-shown) + span { transform: translateY(-11px) scale(.74); color: var(--sable); }
+.champ.ed-bonne input { border-color: rgba(85, 230, 179, .45); }
+.champ.ed-bonne input + span { color: var(--ok); }
+.champ.ed-fausse input + span { color: #ffb0a2; }
+.reglage { display: grid; gap: 18px; max-width: 760px; }
+.reglage-tete { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 24px; }
+.reglage-tete h3 { margin-bottom: 6px; font: 700 1.35rem/1.2 var(--font-titre); }
+.reglage-tete .note { max-width: 30rem; }
+.reglage-valeur { display: flex; align-items: baseline; gap: 8px; }
+.reglage-valeur strong { font: 800 3.4rem/1 var(--font-titre); color: var(--chakra); text-shadow: 0 0 30px rgba(85, 230, 179, .45); font-variant-numeric: tabular-nums; }
+.reglage-valeur small { font-size: .7rem; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--brume); }
+.curseur { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; margin: 8px 0 0; border-radius: 999px; background: linear-gradient(90deg, var(--chakra) var(--pct, 37.5%), rgba(222, 196, 140, .18) var(--pct, 37.5%)); cursor: pointer; }
+.curseur::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 26px; height: 26px; border: 3px solid var(--chakra); border-radius: 50%; background: #bff8e3; box-shadow: 0 0 18px rgba(85, 230, 179, .85); }
+.curseur::-moz-range-thumb { width: 20px; height: 20px; border: 3px solid var(--chakra); border-radius: 50%; background: #bff8e3; box-shadow: 0 0 18px rgba(85, 230, 179, .85); }
+.curseur:focus-visible { outline: 2px solid var(--chakra); outline-offset: 8px; }
+.echelle { display: flex; justify-content: space-between; font: 500 .74rem var(--font-mono); color: var(--brume); }
+.presets { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.presets-lib { margin-right: 4px; font-size: .7rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--sable); }
+.reveil { gap: 10px; margin-top: 16px; }
+.reveil-tete { display: flex; align-items: center; gap: 10px; }
+.reveil-tete h3 { font: 700 1.15rem/1.2 var(--font-titre); }
+.reveil-point { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--brume); }
+.reveil-ok .reveil-point { background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+.reveil-vieux .reveil-point { background: var(--ambre); box-shadow: 0 0 10px var(--ambre); }
+.reveil-ko .reveil-point { background: var(--ko); box-shadow: 0 0 10px var(--ko); }
+.reveil-etat { font-weight: 700; }
+.reveil-vieux .reveil-etat { color: #f4d9a0; }
+.reveil-ko .reveil-etat { color: #ffb0a2; }
+.ed-cases { display: grid; gap: 10px; }
+.case { display: flex; align-items: center; gap: 10px; font-size: .92rem; color: var(--papier-2); cursor: pointer; }
+.case input { width: 18px; height: 18px; accent-color: var(--chakra); }
+
+.pied { position: relative; z-index: 2; padding: 26px var(--gouttiere-d) 40px var(--gouttiere-g); text-align: center; font-size: .78rem; letter-spacing: .08em; color: var(--brume); }
+.pied b { font-weight: 700; color: var(--sable); }
+
+/* ── Écrans moyens et téléphones (règles en fin de feuille exprès) ─ */
+@media (max-width: 960px) {
+  .hero { grid-template-columns: 1fr; }
+  .embleme { order: -1; width: min(64vw, 300px); margin-bottom: -6px; }
+  .regles, .graphes { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .p-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+  .p-avatar { order: 0; }
+  .p-qui { order: 1; flex: 1 1 0; }
+  .pill { order: 2; }
+  .p-alerte { order: 3; }
+  .saut { display: block; order: 4; flex-basis: 100%; height: 0; }
+  .p-score, .p-elim, .p-duree { order: 5; }
+  .saut + .p-score { margin-left: 58px; }
+  .p-ligne .chevron { display: none; }
+  .banque { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .tete-int { padding-block: 10px; }
+  .examen { grid-template-columns: 1fr; gap: 14px; }
+  .en-cours-lib { display: none; }
+  .cote { position: sticky; top: calc(var(--haut-tete, 66px) + 8px); z-index: 5; display: grid; grid-template-columns: auto minmax(0, 1fr); justify-items: start; align-items: center; gap: 8px 16px; padding: 10px 14px; border: 1px solid var(--ligne); border-radius: 16px; background: rgba(6, 13, 12, .94); text-align: left; }
+  .chrono { grid-row: span 2; width: 84px; }
+  .chrono-s { font-size: 2.1rem; }
+  .chrono-unite { display: none; }
+  .progression { justify-content: flex-start; gap: 8px; max-width: none; }
+  .compteur { grid-template-columns: auto auto; align-items: baseline; gap: 10px; }
+  .faits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .faits li:nth-child(3) { border-left: 0; }
+  .faits li:nth-child(n + 3) { border-top: 1px solid var(--ligne); }
+  .champs { grid-template-columns: 1fr; }
+  .aide { display: none; }
+  .q-pied { justify-content: flex-end; }
+  .lune { top: 14vh; right: 6vw; width: 54px; height: 54px; }
+  .ed-type, .ed-grille { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .groupe-aide { order: 1; flex-basis: 100%; padding-left: 20px; }
+  .decision-ligne .btn { flex: 1 1 auto; }
+  .rep-option { grid-template-columns: 28px minmax(0, 1fr); }
+  .rep-tag { grid-column: 2; }
+  .qc-stat { flex-basis: 100%; margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+</style>
+</head>
+<body>
+<div class="ciel" aria-hidden="true">
+  <div class="lune"></div>
+  <div class="filigrane">医</div>
+  <svg class="dunes" viewBox="0 0 1440 320" preserveAspectRatio="none">
+    <path class="dune-loin" d="M0,190 C160,150 330,214 520,186 C710,158 860,96 1060,132 C1240,164 1340,150 1440,124 L1440,320 L0,320 Z"/>
+    <path class="dune-milieu" d="M0,238 C210,206 390,262 610,236 C830,210 990,182 1190,214 C1310,232 1390,226 1440,214 L1440,320 L0,320 Z"/>
+    <path class="dune-pres" d="M0,284 C240,262 470,300 720,284 C960,268 1180,252 1440,276 L1440,320 L0,320 Z"/>
+  </svg>
+  <div class="grain"></div>
+</div>
+<canvas id="sable" aria-hidden="true"></canvas>
+
+<div class="bandeau" id="bandeau" role="status" hidden></div>
+
+<header class="tete">
+  <div class="tete-int">
+    <button type="button" class="marque" id="lien-accueil" aria-label="Seimei, retour à l’accueil">
+      <span class="sceau" aria-hidden="true">医</span>
+      <span class="marque-txt"><span class="marque-nom">Seimei</span><span class="marque-sous">Examens · Suna</span></span>
+    </button>
+    <nav class="nav" aria-label="Sections">
+      <button type="button" class="nav-btn" id="onglet-examen" aria-current="page"><span class="nav-kanji" aria-hidden="true">試</span>Examen</button>
+      <button type="button" class="nav-btn" id="onglet-gerance"><span class="nav-kanji" aria-hidden="true">封</span>Gérance</button>
+    </nav>
+    <p class="en-cours" id="en-cours" hidden><span class="en-cours-lib">Examen en cours ·</span><span id="en-cours-nom"></span></p>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Accueil -->
+  <section id="vue-accueil" class="vue">
+    <div class="hero">
+      <div>
+        <p class="surtitre">Seimei · Corps médical de Suna</p>
+        <h1 class="hero-titre">Examen de <em>passage</em><span class="sr"> d’observateur à infirmier</span></h1>
+        <div class="parcours" aria-hidden="true">
+          <span class="grade">Observateur</span><span class="trait"></span><span class="grade vise">Infirmier</span>
+        </div>
+        <p class="hero-lead">Hémorragies, fractures, brûlures, aloe vera, arrêt cardiaque, et l’organisation de la Seimei. Chaque question se joue en quelques secondes : seuls les réflexes acquis tiennent.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-chakra btn-large" id="btn-passer">Passer l’examen <span class="fleche" aria-hidden="true">→</span></button>
+          <p class="note">Aucune inscription : votre prénom et votre nom suffisent.</p>
+        </div>
+      </div>
+      <div class="embleme" aria-hidden="true">
+        <svg viewBox="0 0 400 400">
+          <defs>
+            <radialGradient id="emb-halo">
+              <stop offset="0" stop-color="#55e6b3" stop-opacity=".32"/>
+              <stop offset=".55" stop-color="#55e6b3" stop-opacity=".08"/>
+              <stop offset="1" stop-color="#55e6b3" stop-opacity="0"/>
+            </radialGradient>
+            <path id="emb-cercle" d="M 200,200 m -158,0 a 158,158 0 1,1 316,0 a 158,158 0 1,1 -316,0"/>
+          </defs>
+          <circle class="emb-halo" cx="200" cy="200" r="190" fill="url(#emb-halo)"/>
+          <g class="emb-lent">
+            <circle cx="200" cy="200" r="188" fill="none" stroke="rgba(220,187,124,.32)" stroke-width="8" stroke-dasharray="1.2 15.2"/>
+            <circle cx="200" cy="200" r="188" fill="none" stroke="rgba(220,187,124,.6)" stroke-width="16" stroke-dasharray="2.2 96.2"/>
+          </g>
+          <g class="emb-inverse">
+            <text class="emb-texte"><textPath href="#emb-cercle" textLength="985" lengthAdjust="spacing">SEIMEI · EXAMEN DE PASSAGE · CORPS MÉDICAL DE SUNA · OBSERVATEUR · INFIRMIER ·</textPath></text>
+          </g>
+          <circle cx="200" cy="200" r="138" fill="none" stroke="rgba(222,196,140,.16)"/>
+          <g class="emb-orbite">
+            <circle cx="200" cy="200" r="126" fill="none" stroke="#55e6b3" stroke-opacity=".75" stroke-width="1.6" stroke-dasharray="250 542" stroke-linecap="round" style="filter: drop-shadow(0 0 6px rgba(85,230,179,.9))"/>
+            <circle cx="326" cy="200" r="4.5" fill="#bff8e3" style="filter: drop-shadow(0 0 8px #55e6b3)"/>
+          </g>
+          <g transform="rotate(-6 200 200)">
+            <rect x="136" y="136" width="128" height="128" rx="20" fill="#e5553e" style="filter: drop-shadow(0 18px 30px rgba(229,85,62,.45))"/>
+            <rect x="145" y="145" width="110" height="110" rx="14" fill="none" stroke="rgba(255,243,234,.55)" stroke-width="2"/>
+            <text class="emb-sceau" x="200" y="232" text-anchor="middle">医</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <ul class="faits">
+      <li><strong data-info="total">17</strong><span>questions</span></li>
+      <li><strong><span data-info="secondes">20</span><small>s</small></strong><span>par question</span></li>
+      <li class="rouge"><strong data-info="nbElim">2</strong><span>éliminatoires</span></li>
+      <li><strong>QCU</strong><span>une seule bonne réponse</span></li>
+    </ul>
+    <div class="regles">
+      <article class="regle"><span class="regle-kanji" aria-hidden="true">時</span><h3>Le temps presse</h3><p><span data-info="secondes">20</span> secondes par question, <span data-info="secondesElim">25</span> pour les éliminatoires. À zéro, la suivante s’affiche : la réponse cochée compte quand même.</p></article>
+      <article class="regle rouge"><span class="regle-kanji" aria-hidden="true">断</span><h3>Questions éliminatoires</h3><p>Les <span data-info="nbElim">2</span> premières questions portent sur les gestes vitaux. Une seule erreur et l’examen s’arrête net.</p></article>
+      <article class="regle"><span class="regle-kanji" aria-hidden="true">集</span><h3>Aucun retour en arrière</h3><p>Une réponse validée est définitive. Chaque sortie de la page est signalée à la gérance.</p></article>
+    </div>
+  </section>
+
+  <!-- Identité -->
+  <section id="vue-identite" class="vue" hidden>
+    <form class="carte coins identite" id="form-identite" novalidate>
+      <p class="surtitre" data-info="titre">Examen de passage d’observateur à infirmier</p>
+      <h2>Identité du candidat</h2>
+      <p class="note">Indiquez votre prénom et votre nom : ils seront transmis à la gérance avec vos réponses.</p>
+      <div class="champs">
+        <label class="champ"><input id="champ-prenom" name="prenom" autocomplete="given-name" maxlength="40" placeholder=" " required><span>Prénom</span></label>
+        <label class="champ"><input id="champ-nom" name="nom" autocomplete="family-name" maxlength="40" placeholder=" " required><span>Nom</span></label>
+      </div>
+      <p class="avertissement"><span class="avertissement-kanji" aria-hidden="true">時</span><span>Le chronomètre démarre dès que vous cliquez sur <b>«&nbsp;Commencer le test&nbsp;»</b>. Restez sur cette page jusqu’à la fin : chaque sortie est signalée à la gérance.</span></p>
+      <p class="erreur" id="erreur-identite" role="alert" hidden></p>
+      <div class="actions">
+        <button type="button" class="btn btn-sobre" id="btn-retour">Retour</button>
+        <button type="submit" class="btn btn-chakra" id="btn-commencer">Commencer le test</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Question -->
+  <section id="vue-question" class="vue" hidden>
+    <div class="examen">
+      <aside class="cote">
+        <div class="chrono" id="chrono" role="timer" aria-label="Temps restant">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="chrono-fond" cx="60" cy="60" r="52"/>
+            <circle class="chrono-graduation" cx="60" cy="60" r="58"/>
+            <circle class="chrono-arc" id="chrono-arc" cx="60" cy="60" r="52"/>
+          </svg>
+          <div class="chrono-centre"><span class="chrono-s" id="chrono-s">20</span><span class="chrono-unite">secondes</span></div>
+        </div>
+        <p class="compteur"><span class="compteur-lib">Question</span><span class="compteur-nb"><span id="q-num">01</span> <small>/ <span id="q-total">17</span></small></span></p>
+        <ol class="progression" id="progression" aria-hidden="true"></ol>
+      </aside>
+      <article class="carte coins carte-q" id="carte-q">
+        <div class="q-tete">
+          <span class="badge-elim" id="q-elim" hidden><span class="badge-sceau" aria-hidden="true">断</span>Question éliminatoire</span>
+          <span class="q-theme" id="q-theme"></span>
+          <span class="q-flash" id="q-flash" role="status" hidden>Temps écoulé : question suivante</span>
+        </div>
+        <h2 class="q-texte" id="q-texte"></h2>
+        <div class="options" id="q-options" role="radiogroup" aria-labelledby="q-texte"></div>
+        <div class="q-pied">
+          <p class="aide"><kbd>A</kbd> à <kbd>D</kbd> pour choisir · <kbd>Entrée</kbd> pour valider</p>
+          <button type="button" class="btn btn-chakra" id="btn-valider" disabled>Valider <span class="fleche" aria-hidden="true">→</span></button>
+        </div>
+        <div class="q-verif" id="q-verif" role="status" hidden>
+          <div class="roue" id="q-verif-roue" aria-hidden="true"></div>
+          <p id="q-verif-texte">Vérification de la réponse…</p>
+          <button type="button" class="btn btn-chakra petit" id="btn-reverifier" hidden>Réessayer</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Envoi -->
+  <section id="vue-envoi" class="vue" hidden>
+    <div class="envoi">
+      <div class="roue" id="envoi-roue" aria-hidden="true"></div>
+      <h2 id="envoi-titre">Transmission de vos réponses…</h2>
+      <p class="note" id="envoi-texte">Ne fermez pas cette page.</p>
+      <p class="erreur" id="erreur-envoi" role="alert" hidden></p>
+      <button type="button" class="btn btn-chakra" id="btn-renvoyer" hidden>Réessayer l’envoi</button>
+    </div>
+  </section>
+
+  <!-- Fin -->
+  <section id="vue-fin" class="vue" hidden>
+    <div class="carte coins fin">
+      <div class="tampon" aria-hidden="true">医</div>
+      <p class="surtitre">Examen terminé</p>
+      <h2 id="fin-titre">Merci</h2>
+      <p class="fin-message" id="fin-message"></p>
+      <div class="fin-resultat" id="fin-resultat" hidden></div>
+      <p class="ref">Référence du passage <code id="fin-ref"></code></p>
+      <button type="button" class="btn btn-sobre" id="btn-accueil">Retour à l’accueil</button>
+    </div>
+  </section>
+
+  <!-- Éliminé : mauvaise réponse à une question éliminatoire -->
+  <section id="vue-elimine" class="vue" hidden>
+    <div class="carte coins fin elimine">
+      <div class="tampon" aria-hidden="true">断</div>
+      <p class="surtitre">Question éliminatoire</p>
+      <h2>Navré, éliminé</h2>
+      <p class="fin-message">Mauvaise réponse à une question éliminatoire : l’examen s’arrête ici. Votre passage a été transmis à la gérance de la Seimei.</p>
+      <p class="ref">Référence du passage <code id="elim-ref"></code></p>
+      <button type="button" class="btn btn-sobre" id="btn-accueil-elim">Retour à l’accueil</button>
+    </div>
+  </section>
+
+  <!-- Gérance -->
+  <section id="vue-gerance" class="vue" hidden>
+    <form class="carte coins verrou" id="form-code" novalidate>
+      <div class="fuin" aria-hidden="true"><span>封</span></div>
+      <p class="surtitre">Fūin · Accès scellé</p>
+      <h2>Espace gérance</h2>
+      <p>Réservé à la gérance et à la co-gérance de la Seimei. Le code d’accès lève le sceau.</p>
+      <label class="champ"><input type="password" id="champ-code" autocomplete="off" placeholder=" " required><span>Code d’accès</span></label>
+      <p class="erreur" id="erreur-code" role="alert" hidden></p>
+      <button type="submit" class="btn btn-chakra" id="btn-deverrouiller">Briser le sceau</button>
+    </form>
+
+    <div id="tableau-gerance" hidden>
+      <div class="g-tete">
+        <div>
+          <p class="surtitre">Espace gérance</p>
+          <h2 class="g-titre" id="g-titre">Résultats des examens</h2>
+          <p class="g-sous" id="g-sous"></p>
+        </div>
+        <div class="g-actions">
+          <span class="maj" id="g-maj"></span>
+          <button type="button" class="btn btn-sobre" id="btn-actualiser">Actualiser</button>
+          <button type="button" class="btn btn-sobre" id="btn-verrouiller">Verrouiller</button>
+        </div>
+      </div>
+      <div class="g-onglets" role="tablist" aria-label="Espace gérance">
+        <button type="button" class="g-onglet" id="g-onglet-resultats" role="tab" aria-selected="true" aria-controls="g-resultats"><span class="nav-kanji" aria-hidden="true">結</span>Résultats</button>
+        <button type="button" class="g-onglet" id="g-onglet-questions" role="tab" aria-selected="false" aria-controls="g-questions"><span class="nav-kanji" aria-hidden="true">問</span>Banque de questions</button>
+        <button type="button" class="g-onglet" id="g-onglet-reglages" role="tab" aria-selected="false" aria-controls="g-reglages"><span class="nav-kanji" aria-hidden="true">時</span>Réglages</button>
+      </div>
+      <p class="erreur" id="g-erreur" role="alert" hidden></p>
+
+      <div id="g-resultats" role="tabpanel" aria-labelledby="g-onglet-resultats">
+        <div class="stats" id="g-stats" role="group" aria-label="Filtrer par résultat"></div>
+        <div class="graphes">
+          <article class="carte graphe">
+            <div class="graphe-tete"><h3>Répartition des scores</h3><p class="taux" id="g-taux"></p></div>
+            <div id="g-histo"></div>
+          </article>
+          <article class="carte graphe">
+            <div class="graphe-tete"><h3>Questions les plus ratées</h3></div>
+            <div id="g-ratees"></div>
+          </article>
+        </div>
+        <div class="liste-tete">
+          <h3>Passages</h3>
+          <input type="search" class="recherche" id="g-recherche" placeholder="Rechercher un candidat ou une référence" aria-label="Rechercher un candidat ou une référence">
+        </div>
+        <p class="b-statut" id="g-statut" role="status" hidden></p>
+        <div class="liste" id="g-liste"></div>
+      </div>
+
+      <div id="g-questions" role="tabpanel" aria-labelledby="g-onglet-questions" hidden>
+        <div class="b-tete">
+          <div class="segments" id="b-listes" role="group" aria-label="Liste de questions"></div>
+          <button type="button" class="btn btn-chakra" id="btn-ajouter">+ Ajouter une question</button>
+        </div>
+        <p class="b-statut" id="b-statut" role="status" hidden></p>
+        <p class="alerte" id="b-alerte" role="alert" hidden></p>
+
+        <form class="carte coins editeur" id="editeur" novalidate hidden>
+          <div class="editeur-tete"><h3 id="editeur-titre">Nouvelle question</h3><span class="qc-id" id="editeur-id"></span></div>
+          <div class="ed-type" role="radiogroup" aria-label="Liste de la question">
+            <label class="ed-radio"><input type="radio" name="ed-type" value="std" checked><span>Question non éliminatoire<small>Compte dans la note de l’examen</small></span></label>
+            <label class="ed-radio rouge"><input type="radio" name="ed-type" value="elim"><span>Question éliminatoire<small>Une erreur suffit pour échouer à l’examen</small></span></label>
+          </div>
+          <div class="ed-grille">
+            <label class="champ ed-large"><input id="ed-theme" list="ed-themes" maxlength="60" placeholder=" " autocomplete="off"><span>Thème</span></label>
+            <label class="champ ed-large"><textarea id="ed-texte" maxlength="300" rows="2" placeholder=" "></textarea><span>Question</span></label>
+            <label class="champ ed-large ed-bonne"><input id="ed-bonne" maxlength="200" placeholder=" " autocomplete="off"><span>Bonne réponse</span></label>
+            <label class="champ ed-fausse"><input id="ed-f1" maxlength="200" placeholder=" " autocomplete="off"><span>Mauvaise réponse 1</span></label>
+            <label class="champ ed-fausse"><input id="ed-f2" maxlength="200" placeholder=" " autocomplete="off"><span>Mauvaise réponse 2</span></label>
+            <label class="champ ed-fausse"><input id="ed-f3" maxlength="200" placeholder=" " autocomplete="off"><span>Mauvaise réponse 3</span></label>
+          </div>
+          <datalist id="ed-themes"></datalist>
+          <div class="ed-cases">
+            <label class="case"><input type="checkbox" id="ed-actif" checked><span>Active : peut être tirée dans un examen</span></label>
+            <label class="case"><input type="checkbox" id="ed-tri"><span>Réponses chiffrées : les afficher dans l’ordre croissant</span></label>
+          </div>
+          <p class="erreur" id="ed-erreur" role="alert" hidden></p>
+          <div class="actions">
+            <button type="button" class="btn btn-sobre" id="ed-annuler">Annuler</button>
+            <button type="submit" class="btn btn-chakra" id="ed-enregistrer">Enregistrer la question</button>
+          </div>
+        </form>
+
+        <div class="b-filtres">
+          <div class="b-themes" id="b-themes" role="group" aria-label="Filtrer par thème"></div>
+          <input type="search" class="recherche" id="b-recherche" placeholder="Rechercher une question ou une réponse" aria-label="Rechercher une question ou une réponse">
+        </div>
+        <div class="banque" id="b-liste"></div>
+      </div>
+
+      <div id="g-reglages" role="tabpanel" aria-labelledby="g-onglet-reglages" hidden>
+        <form class="carte coins reglage" id="form-temps" novalidate>
+          <div class="reglage-tete">
+            <div>
+              <h3>Temps par question</h3>
+              <p class="note">Le chronomètre de chaque question, de 5 à 45 secondes. Le changement s’applique aux examens commencés après l’enregistrement.</p>
+            </div>
+            <p class="reglage-valeur" aria-live="polite"><strong id="temps-valeur">20</strong><small>secondes</small></p>
+          </div>
+          <input type="range" class="curseur" id="temps-curseur" min="5" max="45" step="1" value="20" aria-label="Temps par question, en secondes">
+          <div class="echelle" aria-hidden="true"><span>5 s</span><span>15 s</span><span>25 s</span><span>35 s</span><span>45 s</span></div>
+          <div class="presets" id="temps-presets" role="group" aria-label="Choix rapides"></div>
+          <p class="note" id="temps-total"></p>
+          <p class="erreur" id="erreur-temps" role="alert" hidden></p>
+          <p class="b-statut" id="statut-temps" role="status" hidden></p>
+          <div class="actions">
+            <button type="button" class="btn btn-sobre" id="temps-annuler" disabled>Annuler</button>
+            <button type="submit" class="btn btn-chakra" id="temps-enregistrer" disabled>Enregistrer</button>
+          </div>
+        </form>
+        <section class="carte reglage reveil" id="reveil" aria-labelledby="reveil-titre">
+          <div class="reveil-tete">
+            <span class="reveil-point" aria-hidden="true"></span>
+            <h3 id="reveil-titre">Réveil automatique de la base</h3>
+          </div>
+          <p class="note">Supabase met en pause une base gratuite après une semaine sans activité. Chaque matin, une tâche GitHub (« Garder la base éveillée ») y fait une petite écriture pour l’éviter.</p>
+          <p class="reveil-etat" id="reveil-texte"></p>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="decompte" id="decompte" hidden>
+  <div class="decompte-int" aria-live="assertive">
+    <p class="decompte-txt">L’examen commence</p>
+    <span class="decompte-n" id="decompte-n">3</span>
+    <p class="decompte-nom" id="decompte-nom"></p>
+  </div>
+</div>
+
+<footer class="pied"><b>Seimei</b> · Examens internes du corps médical de Suna</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js"></script>
+<script>
+/* =============================================================
+   CONFIGURATION : URL et clé PUBLIQUE du projet Supabase
+   (Supabase → Project Settings → Data API et API Keys).
+   Ne jamais mettre ici la clé secrète.
+   ============================================================= */
+const CONFIG = {
+  SUPABASE_URL: "https://inshdgnzkxyxwikeavul.supabase.co",
+  SUPABASE_KEY: "sb_publishable_FaD9aSyIdNxNY6aXe07N1w_ZeQ1W694",
+};
+
+(function () {
+  'use strict';
+
+  const $ = (id) => document.getElementById(id);
+  const VUES = ['vue-accueil', 'vue-identite', 'vue-question', 'vue-envoi', 'vue-fin', 'vue-elimine', 'vue-gerance'];
+  const LETTRES = ['A', 'B', 'C', 'D', 'E', 'F'];
+  const FILTRE_DE = { 'Réussi': 'reussi', 'Échoué': 'echoue', 'Éliminé': 'elimine', 'Triche ?': 'triche', 'Triche': 'triche', 'En cours': 'encours', 'Interrompu': 'encours' };
+  const TEINTE = { 'Réussi': 'reussi', 'Échoué': 'echoue', 'Éliminé': 'elimine', 'Triche ?': 'triche', 'Triche': 'triche', 'En cours': 'encours', 'Interrompu': 'interrompu' };
+  const STATS = [['tous', 'Passages'], ['reussi', 'Réussis'], ['echoue', 'Échoués'], ['elimine', 'Éliminés'], ['triche', 'Triche ?'], ['encours', 'En cours']];
+  // Liste des passages rangée par catégorie (filtre « Passages ») ; « Triche ? » en tête, à vérifier.
+  const GROUPES = [['triche', 'Triche ?'], ['encours', 'En cours'], ['reussi', 'Réussis'], ['echoue', 'Échoués'], ['elimine', 'Éliminés']];
+  const RESULTATS_GERANCE = [['Réussi', 'reussi'], ['Échoué', 'echoue'], ['Éliminé', 'elimine'], ['Triche', 'triche']];
+  const SORTIES_MAX = 1; // au-delà (2 sorties ou plus), le passage est signalé « Triche ? »
+  const SEUIL_TRICHE = 'plus d’une sortie de page';
+  const CLE_REPLIS = 'seimei-groupes-replies';
+  const INTERRUPTION_MS = 10 * 60 * 1000;
+  const CIRCONFERENCE = 2 * Math.PI * 52;
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const RESEAU = 'Connexion au serveur impossible. Vérifiez votre connexion puis réessayez.';
+  const mouvementReduit = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const etat = {
+    infos: { titre: 'Examen de passage d’observateur à infirmier', nbElim: 2, nbQuestions: 15, secondes: 20, bonusElim: 5 },
+    vueExamen: 'vue-accueil',
+    candidat: null,
+    passage: null,
+    index: 0,
+    reponses: [],
+    choix: null,
+    enCours: false,
+    verrou: false,
+    tempsEcoule: false,
+    debutQuestion: 0,
+    raf: 0,
+    minuteur: 0,
+    flash: 0,
+    sorties: 0,
+    sortiesDetail: [],   // chaque sortie de page : { q: question (-1 = compte à rebours), t: départ, ms: temps hors de la page }
+    enQuestion: false,
+    gerance: {
+      code: null, donnees: null, passages: [], onglet: 'resultats',
+      filtre: 'tous', recherche: '', ouvert: null, aSupprimer: null,
+      replis: lireReplis(), brouillon: null, decisionOk: null, montrer: null,
+      questions: null, banqueErreur: null, liste: 'std', theme: 'tous', rechercheQ: '', edition: null, qASupprimer: null,
+      secondesEnregistrees: null,
+    },
+  };
+
+  // ── Outils ────────────────────────────────────────────────────────────────
+  function h(tag, attrs, ...enfants) {
+    const el = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach((cle) => {
+        const v = attrs[cle];
+        if (v === false || v == null) return;
+        if (cle === 'class') el.className = v;
+        else if (cle.startsWith('on')) el.addEventListener(cle.slice(2), v);
+        else el.setAttribute(cle, v === true ? '' : String(v));
+      });
+    }
+    enfants.flat(Infinity).forEach((e) => {
+      if (e == null || e === false || e === '') return;
+      el.append(e instanceof Node ? e : String(e));
+    });
+    return el;
+  }
+
+  function svg(tag, attrs, texte) {
+    const el = document.createElementNS(SVG_NS, tag);
+    if (attrs) Object.keys(attrs).forEach((cle) => { if (attrs[cle] != null) el.setAttribute(cle, String(attrs[cle])); });
+    if (texte != null) el.textContent = String(texte);
+    return el;
+  }
+
+  // Typographie française : espace insécable avant ? ! : ;
+  const typo = (s) => String(s).replace(/ ([?!:;])/g, ' $1');
+  const normaliser = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim();
+  const deux = (n) => String(n).padStart(2, '0');
+  const heure = (ms) => new Date(ms).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  const dateCourte = (ms) => (ms ? new Date(ms).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' }) + ' · ' + heure(ms) : '—');
+  const dateLongue = (ms) => (ms ? new Date(ms).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '—');
+  const secondes = (ms) => (ms / 1000).toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' s';
+
+  function duree(s) {
+    if (s == null || s === '') return '—';
+    s = Math.round(s);
+    return s < 60 ? s + ' s' : Math.floor(s / 60) + ' min ' + deux(s % 60) + ' s';
+  }
+
+  function montrerErreur(id, texte) {
+    const el = $(id);
+    el.textContent = texte;
+    el.hidden = false;
+  }
+
+  function cacherErreur(id) {
+    $(id).hidden = true;
+  }
+
+  function attendre(ms) {
+    return new Promise((fin) => setTimeout(fin, ms));
+  }
+
+  // Groupes repliés de la liste des passages, gardés dans ce navigateur (confort seulement).
+  function lireReplis() {
+    try {
+      const v = JSON.parse(localStorage.getItem(CLE_REPLIS) || '[]');
+      return new Set(Array.isArray(v) ? v : []);
+    } catch (e) {
+      return new Set();
+    }
+  }
+
+  function ecrireReplis(replis) {
+    try {
+      localStorage.setItem(CLE_REPLIS, JSON.stringify(Array.from(replis)));
+    } catch (e) { /* stockage indisponible : tant pis */ }
+  }
+
+  // Hauteur réelle de l’en-tête collant : le chrono se colle juste en dessous.
+  function mesurerTete() {
+    document.documentElement.style.setProperty('--haut-tete', document.querySelector('.tete').offsetHeight + 'px');
+  }
+  window.addEventListener('resize', mesurerTete);
+
+  // ── Serveur (Supabase) ────────────────────────────────────────────────────
+  const client = (function () {
+    if (!CONFIG.SUPABASE_URL || !CONFIG.SUPABASE_KEY || !window.supabase || !window.supabase.createClient) return null;
+    return window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY, {
+      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+    });
+  })();
+
+  function problemeConfig() {
+    if (!CONFIG.SUPABASE_URL || !CONFIG.SUPABASE_KEY) return 'Le site n’est pas encore relié à sa base de données.';
+    return 'La connexion à la base de données n’a pas pu se charger. Rechargez la page.';
+  }
+
+  async function appel(nom, args) {
+    if (!client) throw new Error(problemeConfig());
+    let res;
+    try {
+      res = await client.rpc(nom, args || {});
+    } catch (e) {
+      throw new Error(RESEAU);
+    }
+    if (res.error) {
+      const m = String(res.error.message || '');
+      if (/fetch|network|load failed/i.test(m)) throw new Error(RESEAU);
+      if (/could not find the function|schema cache/i.test(m)) throw new Error('La base de données n’est pas encore installée.');
+      throw new Error(m || 'Erreur du serveur.');
+    }
+    if (res.data && res.data.erreur) throw new Error(res.data.erreur);
+    return res.data;
+  }
+
+  // ── Navigation ────────────────────────────────────────────────────────────
+  function afficher(vue) {
+    VUES.forEach((v) => { $(v).hidden = v !== vue; });
+    const gerance = vue === 'vue-gerance';
+    if (!gerance) etat.vueExamen = vue;
+    $(gerance ? 'onglet-gerance' : 'onglet-examen').setAttribute('aria-current', 'page');
+    $(gerance ? 'onglet-examen' : 'onglet-gerance').removeAttribute('aria-current');
+    window.scrollTo(0, 0);
+  }
+
+  $('onglet-examen').addEventListener('click', () => {
+    if (!etat.enCours) afficher(etat.vueExamen);
+  });
+  $('onglet-gerance').addEventListener('click', () => {
+    if (etat.enCours) return;
+    afficher('vue-gerance');
+    if (!etat.gerance.code) $('champ-code').focus();
+  });
+  $('lien-accueil').addEventListener('click', () => {
+    if (etat.enCours) return;
+    if (etat.vueExamen === 'vue-fin' || etat.vueExamen === 'vue-identite') etat.vueExamen = 'vue-accueil';
+    afficher(etat.vueExamen === 'vue-envoi' ? 'vue-envoi' : 'vue-accueil');
+  });
+
+  // ── Accueil et identité ───────────────────────────────────────────────────
+  // Secondes de plus pour les questions éliminatoires (5 tant que la base ne dit rien d’autre).
+  const bonusElim = (d) => (d && typeof d.bonusElim === 'number' ? d.bonusElim : 5);
+
+  function majInfos() {
+    const i = etat.infos;
+    document.querySelectorAll('[data-info]').forEach((el) => {
+      const cle = el.dataset.info;
+      el.textContent = cle === 'total' ? i.nbElim + i.nbQuestions
+        : cle === 'secondesElim' ? i.secondes + bonusElim(i)
+        : i[cle];
+    });
+  }
+
+  $('btn-passer').addEventListener('click', () => {
+    afficher('vue-identite');
+    $('champ-prenom').focus();
+  });
+  $('btn-retour').addEventListener('click', () => afficher('vue-accueil'));
+
+  $('form-identite').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const nom = $('champ-nom').value.replace(/\s+/g, ' ').trim();
+    const prenom = $('champ-prenom').value.replace(/\s+/g, ' ').trim();
+    if (!nom || !prenom) {
+      montrerErreur('erreur-identite', 'Indiquez votre prénom et votre nom pour commencer.');
+      (prenom ? $('champ-nom') : $('champ-prenom')).focus();
+      return;
+    }
+    cacherErreur('erreur-identite');
+    const bouton = $('btn-commencer');
+    bouton.disabled = true;
+    bouton.textContent = 'Préparation de l’examen…';
+    try {
+      const passage = await appel('demarrer_examen', { p_nom: nom, p_prenom: prenom });
+      etat.candidat = { nom: nom, prenom: prenom };
+      await lancerExamen(passage);
+    } catch (e) {
+      montrerErreur('erreur-identite', 'L’examen n’a pas pu démarrer : ' + e.message);
+    } finally {
+      bouton.disabled = false;
+      bouton.textContent = 'Commencer le test';
+    }
+  });
+
+  // ── Déroulé de l’examen ───────────────────────────────────────────────────
+  async function lancerExamen(passage) {
+    Object.assign(etat, { passage: passage, index: 0, reponses: [], choix: null, enCours: true, tempsEcoule: false,
+      sorties: 0, sortiesDetail: [], enQuestion: false });
+    document.body.classList.add('en-examen');
+    $('en-cours-nom').textContent = etat.candidat.prenom + ' ' + etat.candidat.nom;
+    $('en-cours').hidden = false;
+    mesurerTete();
+    $('q-total').textContent = deux(passage.questions.length);
+    $('progression').replaceChildren(...passage.questions.map((q) => h('li', { class: q.type === 'elim' ? 'elim' : null })));
+    await decompte();
+    afficher('vue-question');
+    afficherQuestion();
+  }
+
+  function decompte() {
+    return new Promise((fin) => {
+      const voile = $('decompte');
+      const n = $('decompte-n');
+      $('decompte-nom').textContent = etat.candidat.prenom + ' ' + etat.candidat.nom;
+      voile.hidden = false;
+      let i = 3;
+      const suivant = () => {
+        if (i === 0) {
+          voile.hidden = true;
+          fin();
+          return;
+        }
+        n.textContent = i;
+        n.classList.remove('tic');
+        void n.offsetWidth;
+        n.classList.add('tic');
+        i -= 1;
+        setTimeout(suivant, 800);
+      };
+      suivant();
+    });
+  }
+
+  function afficherQuestion() {
+    const q = etat.passage.questions[etat.index];
+    etat.enQuestion = true;
+    $('q-verif').hidden = true;
+    $('q-num').textContent = deux(etat.index + 1);
+    $('q-elim').hidden = q.type !== 'elim';
+    $('q-theme').textContent = q.theme;
+    $('q-texte').textContent = typo(q.texte);
+    $('q-options').replaceChildren(...q.options.map((texte, i) => h('button', {
+      type: 'button', class: 'option', role: 'radio', 'aria-checked': 'false', tabindex: i === 0 ? '0' : '-1',
+      onclick: () => choisir(i, false),
+    }, h('span', { class: 'option-lettre', 'aria-hidden': 'true' }, LETTRES[i]), h('span', { class: 'option-texte' }, typo(texte)))));
+    etat.choix = null;
+    etat.verrou = false;
+    $('btn-valider').disabled = true;
+    Array.from($('progression').children).forEach((li, i) => {
+      li.classList.toggle('fait', i < etat.index);
+      li.classList.toggle('actuel', i === etat.index);
+    });
+
+    clearTimeout(etat.flash);
+    $('q-flash').hidden = !etat.tempsEcoule;
+    if (etat.tempsEcoule) etat.flash = setTimeout(() => { $('q-flash').hidden = true; }, 2200);
+
+    const carte = $('carte-q');
+    carte.classList.remove('entree');
+    void carte.offsetWidth;
+    carte.classList.add('entree');
+    demarrerChrono();
+  }
+
+  function choisir(i, focus) {
+    if (!etat.enCours || etat.verrou) return;
+    etat.choix = i;
+    const boutons = Array.from($('q-options').children);
+    boutons.forEach((b, k) => {
+      b.setAttribute('aria-checked', String(k === i));
+      b.tabIndex = k === i ? 0 : -1;
+    });
+    if (focus) boutons[i].focus();
+    $('btn-valider').disabled = false;
+  }
+
+  function demarrerChrono() {
+    arreterChrono();
+    const total = secondesQuestion(etat.index) * 1000;
+    etat.debutQuestion = Date.now();
+    const echeance = etat.debutQuestion + total;
+    const chrono = $('chrono');
+    const chiffres = $('chrono-s');
+    const arc = $('chrono-arc');
+    const tic = () => {
+      const reste = Math.max(0, echeance - Date.now());
+      chiffres.textContent = Math.ceil(reste / 1000);
+      arc.style.strokeDashoffset = (CIRCONFERENCE * (1 - reste / total)).toFixed(2);
+      const urgent = reste <= 5000;
+      chrono.classList.toggle('urgent', urgent);
+      document.body.classList.toggle('urgence', urgent);
+      if (reste <= 0) {
+        valider(true);
+        return;
+      }
+      etat.raf = requestAnimationFrame(tic);
+    };
+    tic();
+    // Filet de sécurité : requestAnimationFrame s’arrête quand l’onglet est caché.
+    etat.minuteur = setTimeout(() => valider(true), total + 100);
+  }
+
+  function arreterChrono() {
+    cancelAnimationFrame(etat.raf);
+    clearTimeout(etat.minuteur);
+    document.body.classList.remove('urgence');
+  }
+
+  // Temps de la question : fixé par le serveur (éliminatoires : quelques secondes de plus).
+  function secondesQuestion(index) {
+    const q = etat.passage.questions[index];
+    return (q && q.secondes) || etat.passage.secondes;
+  }
+
+  function valider(parTemps) {
+    if (!etat.enCours || etat.verrou) return;
+    if (!parTemps && etat.choix === null) return;
+    etat.verrou = true;
+    arreterChrono();
+    const limite = secondesQuestion(etat.index) * 1000;
+    const reponse = { choix: etat.choix, ms: parTemps ? limite : Math.min(Date.now() - etat.debutQuestion, limite) };
+    etat.reponses[etat.index] = reponse;
+    etat.tempsEcoule = parTemps;
+    if (etat.passage.questions[etat.index].type === 'elim') verifierEliminatoire(etat.index, reponse);
+    else questionSuivante();
+  }
+
+  function questionSuivante() {
+    etat.index += 1;
+    if (etat.index < etat.passage.questions.length) {
+      afficherQuestion();
+    } else {
+      etat.enCours = false;
+      afficher('vue-envoi');
+      envoyer();
+    }
+  }
+
+  // Le serveur vérifie tout de suite chaque réponse éliminatoire : une erreur arrête l’examen net.
+  async function verifierEliminatoire(index, reponse) {
+    const voile = $('q-verif');
+    voile.hidden = false;
+    $('q-verif-roue').hidden = false;
+    $('q-verif-texte').textContent = 'Vérification de la réponse…';
+    $('btn-reverifier').hidden = true;
+    try {
+      const res = await appelAvecSorties('repondre_eliminatoire', {
+        p_id: etat.passage.id, p_index: index, p_choix: reponse.choix, p_ms: reponse.ms, p_sorties: etat.sorties,
+      });
+      voile.hidden = true;
+      if (res && res.elimine) eliminer(res);
+      else questionSuivante();
+    } catch (e) {
+      // base pas encore à jour (schema.sql non relancé) : pas de vérification immédiate, l’examen continue
+      if (/pas encore installée/.test(e.message)) {
+        voile.hidden = true;
+        questionSuivante();
+        return;
+      }
+      $('q-verif-roue').hidden = true;
+      $('q-verif-texte').textContent = e.message;
+      $('btn-reverifier').hidden = false;
+      $('btn-reverifier').onclick = () => verifierEliminatoire(index, reponse);
+    }
+  }
+
+  function eliminer(res) {
+    etat.enCours = false;
+    arreterChrono();
+    document.body.classList.remove('en-examen');
+    $('en-cours').hidden = true;
+    mesurerTete();
+    $('elim-ref').textContent = res.id || etat.passage.id;
+    afficher('vue-elimine');
+  }
+
+  $('btn-accueil-elim').addEventListener('click', () => {
+    $('form-identite').reset();
+    etat.passage = null;
+    afficher('vue-accueil');
+  });
+
+  $('btn-valider').addEventListener('click', () => valider(false));
+
+  document.addEventListener('keydown', (ev) => {
+    if (!etat.enCours || etat.verrou || $('vue-question').hidden) return;
+    if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    const nb = etat.passage.questions[etat.index].options.length;
+    const touche = ev.key.length === 1 ? ev.key.toUpperCase() : ev.key;
+    let i = LETTRES.indexOf(touche);
+    if (i < 0 && /^[1-9]$/.test(touche)) i = Number(touche) - 1;
+    if (i >= 0 && i < nb) {
+      ev.preventDefault();
+      choisir(i, true);
+    } else if (['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft'].includes(ev.key)) {
+      ev.preventDefault();
+      const pas = ev.key === 'ArrowDown' || ev.key === 'ArrowRight' ? 1 : -1;
+      const depart = etat.choix === null ? (pas > 0 ? -1 : 0) : etat.choix;
+      choisir((depart + pas + nb) % nb, true);
+    } else if (ev.key === 'Enter' && etat.choix !== null) {
+      ev.preventDefault();
+      valider(false);
+    }
+  });
+
+  // Sorties de page : on note la question à l’écran et, au retour, le temps passé ailleurs.
+  document.addEventListener('visibilitychange', () => {
+    if (!etat.enCours) return;
+    if (document.hidden) {
+      etat.sorties += 1;
+      etat.sortiesDetail.push({ q: etat.enQuestion ? etat.index : -1, t: Date.now(), ms: null });
+    } else {
+      const s = etat.sortiesDetail[etat.sortiesDetail.length - 1];
+      if (s && s.ms === null) s.ms = Date.now() - s.t;
+    }
+  });
+
+  // Les appels qui terminent l’examen envoient aussi le détail des sorties ;
+  // une base où schema.sql n’a pas encore été relancé reçoit l’appel sans ce détail.
+  async function appelAvecSorties(nom, args) {
+    const detail = etat.sortiesDetail.map((s) => ({ q: s.q, ms: s.ms }));
+    try {
+      return await appel(nom, Object.assign({}, args, { p_sorties_detail: detail }));
+    } catch (e) {
+      if (/pas encore installée/.test(e.message)) return appel(nom, args);
+      throw e;
+    }
+  }
+  window.addEventListener('beforeunload', (ev) => {
+    if (etat.enCours) {
+      ev.preventDefault();
+      ev.returnValue = '';
+    }
+  });
+
+  // ── Envoi et fin ──────────────────────────────────────────────────────────
+  async function envoyer() {
+    cacherErreur('erreur-envoi');
+    $('btn-renvoyer').hidden = true;
+    $('envoi-roue').hidden = false;
+    $('envoi-texte').hidden = false;
+    $('envoi-titre').textContent = 'Transmission de vos réponses…';
+    try {
+      const res = await appelAvecSorties('terminer_examen', { p_id: etat.passage.id, p_reponses: etat.reponses, p_sorties: etat.sorties });
+      document.body.classList.remove('en-examen');
+      $('en-cours').hidden = true;
+      mesurerTete();
+      montrerFin(res || {});
+    } catch (e) {
+      $('envoi-roue').hidden = true;
+      $('envoi-texte').hidden = true;
+      $('envoi-titre').textContent = 'L’envoi n’a pas abouti';
+      montrerErreur('erreur-envoi', e.message + ' Vos réponses sont gardées sur cette page.');
+      $('btn-renvoyer').hidden = false;
+    }
+  }
+
+  $('btn-renvoyer').addEventListener('click', envoyer);
+
+  function montrerFin(res) {
+    const c = etat.candidat;
+    const bloc = $('fin-resultat');
+    $('fin-titre').textContent = 'Merci, ' + c.prenom + ' ' + c.nom;
+    $('fin-ref').textContent = res.id || etat.passage.id;
+    if (res.resultat) {
+      $('fin-message').textContent = 'Vos réponses ont été transmises à la gérance de la Seimei.';
+      bloc.replaceChildren(
+        h('span', { class: 'pill t-' + (TEINTE[res.resultat] || 'interrompu') }, res.resultat),
+        h('span', null, 'Score : ' + res.score + '/' + res.nbQuestions + ' · Éliminatoires : ' + res.elim + '/' + res.nbElim));
+      bloc.hidden = false;
+    } else {
+      $('fin-message').textContent = 'Vos réponses ont été transmises à la gérance de la Seimei, qui vous communiquera votre résultat.';
+      bloc.hidden = true;
+    }
+    afficher('vue-fin');
+  }
+
+  $('btn-accueil').addEventListener('click', () => {
+    $('form-identite').reset();
+    etat.passage = null;
+    afficher('vue-accueil');
+  });
+
+  // ── Gérance ───────────────────────────────────────────────────────────────
+  $('form-code').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const code = $('champ-code').value.trim();
+    if (!code) {
+      montrerErreur('erreur-code', 'Saisissez le code d’accès.');
+      return;
+    }
+    cacherErreur('erreur-code');
+    const bouton = $('btn-deverrouiller');
+    bouton.disabled = true;
+    bouton.textContent = 'Vérification…';
+    try {
+      const donnees = await appel('lire_resultats', { p_code: code });
+      Object.assign(etat.gerance, { code: code, donnees: donnees, filtre: 'tous', recherche: '', ouvert: null, aSupprimer: null });
+      $('champ-code').value = '';
+      $('g-recherche').value = '';
+      cacherErreur('g-erreur');
+      if (!mouvementReduit.matches) {
+        $('form-code').classList.add('brise');
+        await attendre(420);
+      }
+      $('form-code').classList.remove('brise');
+      $('form-code').hidden = true;
+      $('tableau-gerance').hidden = false;
+      rendreGerance();
+      changerOnglet('resultats');
+      chargerBanque();
+    } catch (e) {
+      montrerErreur('erreur-code', e.message);
+      $('champ-code').select();
+    } finally {
+      bouton.disabled = false;
+      bouton.textContent = 'Briser le sceau';
+    }
+  });
+
+  function verrouiller() {
+    Object.assign(etat.gerance, { code: null, donnees: null, passages: [], ouvert: null, aSupprimer: null,
+      brouillon: null, decisionOk: null, montrer: null,
+      questions: null, banqueErreur: null, edition: null, qASupprimer: null });
+    $('g-statut').hidden = true;
+    $('g-liste').replaceChildren();
+    $('b-liste').replaceChildren();
+    $('editeur').hidden = true;
+    $('tableau-gerance').hidden = true;
+    $('form-code').hidden = false;
+    $('champ-code').value = '';
+  }
+
+  async function actualiser() {
+    const g = etat.gerance;
+    const bouton = $('btn-actualiser');
+    bouton.disabled = true;
+    bouton.textContent = 'Actualisation…';
+    try {
+      g.donnees = await appel('lire_resultats', { p_code: g.code });
+      cacherErreur('g-erreur');
+      rendreGerance();
+      await chargerBanque();
+    } catch (e) {
+      if (/code d.acc|essais|pas encore défini/i.test(e.message)) {
+        verrouiller();
+        montrerErreur('erreur-code', e.message);
+      } else {
+        montrerErreur('g-erreur', 'Actualisation impossible : ' + e.message);
+      }
+    } finally {
+      bouton.disabled = false;
+      bouton.textContent = 'Actualiser';
+    }
+  }
+
+  $('btn-actualiser').addEventListener('click', actualiser);
+  $('btn-verrouiller').addEventListener('click', verrouiller);
+  $('g-recherche').addEventListener('input', (ev) => {
+    etat.gerance.recherche = ev.target.value;
+    rendreListe();
+  });
+
+  // Statut calculé : « Triche ? » remplace le résultat au-delà d’une sortie de page (SORTIES_MAX).
+  function statutCalcule(p, maintenant) {
+    if (p.statut !== 'Terminé') return maintenant - (p.debut || 0) > INTERRUPTION_MS ? 'Interrompu' : 'En cours';
+    if (p.sorties > SORTIES_MAX) return 'Triche ?';
+    return p.resultat || 'Terminé';
+  }
+
+  function preparerPassages(passages) {
+    const maintenant = Date.now();
+    const liste = passages.map((p) => {
+      const calcule = statutCalcule(p, maintenant);
+      const affiche = p.resultatGerance || calcule; // la décision de la gérance passe avant tout
+      return Object.assign({}, p, {
+        calcule: calcule, affiche: affiche, cat: FILTRE_DE[affiche] || 'encours', teinte: 't-' + (TEINTE[affiche] || 'interrompu'),
+        suspect: p.statut === 'Terminé' && p.sorties > SORTIES_MAX, cle: normaliser(p.prenom + ' ' + p.nom),
+      });
+    });
+    const compte = {};
+    liste.slice().sort((a, b) => (a.debut || 0) - (b.debut || 0)).forEach((p) => {
+      compte[p.cle] = (compte[p.cle] || 0) + 1;
+      p.tentative = compte[p.cle];
+    });
+    liste.forEach((p) => { p.nbTentatives = compte[p.cle]; });
+    return liste;
+  }
+
+  function rendreGerance() {
+    const g = etat.gerance;
+    const d = g.donnees;
+    if (!d) return;
+    g.passages = preparerPassages(d.passages);
+    majTeteGerance();
+    $('g-maj').textContent = 'Mis à jour à ' + heure(Date.now());
+    rendreStats();
+    rendreHistogramme();
+    rendreRatees();
+    rendreListe();
+    if (g.questions) rendreBanque();
+    if (g.onglet === 'reglages' && Number($('temps-curseur').value) === g.secondesEnregistrees) rendreReglages();
+    rendreReveil();
+  }
+
+  const ONGLETS_GERANCE = ['resultats', 'questions', 'reglages'];
+
+  function changerOnglet(onglet) {
+    const g = etat.gerance;
+    g.onglet = onglet;
+    ONGLETS_GERANCE.forEach((o) => {
+      $('g-' + o).hidden = o !== onglet;
+      $('g-onglet-' + o).setAttribute('aria-selected', String(o === onglet));
+    });
+    majTeteGerance();
+    if (onglet === 'questions' && !g.questions && !g.banqueErreur) chargerBanque();
+    if (onglet === 'reglages') rendreReglages();
+  }
+
+  ONGLETS_GERANCE.forEach((o) => $('g-onglet-' + o).addEventListener('click', () => changerOnglet(o)));
+
+  function majTeteGerance() {
+    const g = etat.gerance;
+    const d = g.donnees || etat.infos;
+    if (g.onglet === 'reglages') {
+      $('g-titre').textContent = 'Réglages de l’examen';
+      $('g-sous').textContent = 'Le temps laissé aux candidats pour répondre à chaque question.';
+    } else if (g.onglet === 'questions') {
+      $('g-titre').textContent = 'Banque de questions';
+      $('g-sous').textContent = 'Chaque examen tire ' + d.nbElim + ' questions éliminatoires et ' + d.nbQuestions + ' questions non éliminatoires parmi les questions actives.';
+    } else {
+      $('g-titre').textContent = 'Résultats des examens';
+      $('g-sous').textContent = 'Réussite : au moins ' + d.seuil + ' bonnes réponses sur ' + d.nbQuestions + ' aux questions non éliminatoires, sans aucune erreur aux ' + d.nbElim + ' questions éliminatoires. « Triche ? » : ' + SEUIL_TRICHE + ' pendant l’examen.';
+    }
+  }
+
+  function rendreStats() {
+    const g = etat.gerance;
+    const nb = { tous: g.passages.length, reussi: 0, echoue: 0, elimine: 0, triche: 0, encours: 0 };
+    g.passages.forEach((p) => { nb[p.cat] += 1; });
+    $('g-stats').replaceChildren(...STATS.map(([cle, libelle]) => h('button', {
+      type: 'button', class: 'stat t-' + cle, 'aria-pressed': String(g.filtre === cle),
+      onclick: () => { g.filtre = cle; rendreStats(); rendreListe(); },
+    }, h('span', { class: 'stat-lib' }, libelle), h('span', { class: 'stat-nb' }, nb[cle]))));
+  }
+
+  function rendreHistogramme() {
+    const g = etat.gerance;
+    const d = g.donnees;
+    const boite = $('g-histo');
+    const finis = g.passages.filter((p) => p.statut === 'Terminé' && p.score != null);
+    // les examens arrêtés net aux éliminatoires n’ont pas de score sur les questions normales
+    const termines = finis.filter((p) => !p.arrete);
+    const arretes = finis.length - termines.length;
+    const noteArretes = arretes
+      ? h('p', { class: 'note' }, arretes + ' examen' + (arretes > 1 ? 's' : '') + ' arrêté' + (arretes > 1 ? 's' : '') + ' aux éliminatoires, non compté' + (arretes > 1 ? 's' : '') + ' dans ce graphique.')
+      : null;
+    if (!finis.length) {
+      $('g-taux').replaceChildren();
+      boite.replaceChildren(h('p', { class: 'vide-graphe' }, 'Le graphique apparaîtra après le premier examen terminé.'));
+      return;
+    }
+    // taux sur les résultats retenus : décisions de la gérance comprises, « Triche ? » non compté comme réussi
+    const conclus = g.passages.filter((p) => p.statut === 'Terminé' || p.resultatGerance);
+    const reussis = conclus.filter((p) => p.cat === 'reussi').length;
+    $('g-taux').replaceChildren(Math.round((100 * reussis) / conclus.length) + ' %', h('small', null, 'de réussite'));
+    if (!termines.length) {
+      boite.replaceChildren(h('p', { class: 'vide-graphe' }, 'Aucun examen complet pour l’instant.'), noteArretes);
+      return;
+    }
+
+    const n = d.nbQuestions;
+    const compte = Array.from({ length: n + 1 }, () => 0);
+    termines.forEach((p) => { compte[Math.max(0, Math.min(n, p.score))] += 1; });
+    const max = Math.max(...compte);
+    const L = 560;
+    const H = 210;
+    const bas = 26;
+    const haut = 26;
+    const marge = 8;
+    const pas = (L - 2 * marge) / (n + 1);
+    const larg = Math.max(4, pas * 0.62);
+    const graphe = svg('svg', { viewBox: '0 0 ' + L + ' ' + H, class: 'histo', role: 'img',
+      'aria-label': 'Répartition des scores de ' + termines.length + ' examens terminés' });
+    graphe.append(svg('line', { x1: marge, x2: L - marge, y1: H - bas, y2: H - bas, class: 'base' }));
+    const xSeuil = marge + pas * Math.min(d.seuil, n);
+    graphe.append(svg('line', { x1: xSeuil, x2: xSeuil, y1: 10, y2: H - bas, class: 'seuil' }));
+    graphe.append(svg('text', { x: xSeuil + 6, y: 18, class: 'seuil-txt' }, 'seuil ' + d.seuil));
+    compte.forEach((c, s) => {
+      const x = marge + pas * s + (pas - larg) / 2;
+      const hauteur = max ? ((H - bas - haut) * c) / max : 0;
+      const y = H - bas - hauteur;
+      if (c > 0) {
+        const barre = svg('rect', { x: x.toFixed(1), y: y.toFixed(1), width: larg.toFixed(1), height: Math.max(hauteur, 2).toFixed(1), rx: 3, class: s >= d.seuil ? 'barre-ok' : 'barre' });
+        barre.append(svg('title', null, s + '/' + n + ' : ' + c + ' candidat' + (c > 1 ? 's' : '')));
+        graphe.append(barre, svg('text', { x: (x + larg / 2).toFixed(1), y: (y - 6).toFixed(1), class: 'val' }, c));
+      }
+      if (s % 5 === 0 || s === n) graphe.append(svg('text', { x: (x + larg / 2).toFixed(1), y: H - 8 }, s));
+    });
+    boite.replaceChildren(graphe);
+    if (noteArretes) boite.append(noteArretes);
+  }
+
+  function rendreRatees() {
+    const g = etat.gerance;
+    const stats = new Map();
+    g.passages.forEach((p) => {
+      if (p.statut !== 'Terminé') return;
+      p.detail.forEach((r) => {
+        const cle = r.qid || r.question;
+        const s = stats.get(cle) || { question: r.question, n: 0, ko: 0 };
+        s.n += 1;
+        if (!r.correct) s.ko += 1;
+        stats.set(cle, s);
+      });
+    });
+    const top = Array.from(stats.values()).filter((s) => s.ko > 0)
+      .sort((a, b) => b.ko / b.n - a.ko / a.n || b.ko - a.ko).slice(0, 5);
+    if (!top.length) {
+      $('g-ratees').replaceChildren(h('p', { class: 'vide-graphe' }, 'Aucune erreur enregistrée pour l’instant.'));
+      return;
+    }
+    $('g-ratees').replaceChildren(h('ol', { class: 'ratees' }, top.map((s) => h('li', { class: 'ratee' },
+      h('span', { class: 'ratee-q' }, typo(s.question)),
+      h('span', { class: 'ratee-ligne' },
+        h('span', { class: 'jauge' }, h('i', { style: 'width:' + Math.round((100 * s.ko) / s.n) + '%' })),
+        s.ko + '/' + s.n + ' ratée' + (s.ko > 1 ? 's' : ''))))));
+  }
+
+  function rendreListe() {
+    const g = etat.gerance;
+    const d = g.donnees;
+    if (!d) return;
+    const recherche = normaliser(g.recherche);
+    const visibles = g.passages.filter((p) => (g.filtre === 'tous' || p.cat === g.filtre) &&
+      (!recherche || normaliser([p.prenom, p.nom, p.prenom, p.id].join(' ')).includes(recherche) ||
+        normaliser(p.nom + ' ' + p.prenom).includes(recherche)));
+    const liste = $('g-liste');
+    // après une décision : le groupe où arrive le passage est déplié, puis on le remet sous les yeux
+    const montrer = g.montrer && g.passages.find((p) => p.id === g.montrer);
+    if (montrer && g.replis.delete(montrer.cat)) ecrireReplis(g.replis);
+    const groupee = g.filtre === 'tous' && visibles.length > 0;
+    liste.classList.toggle('groupee', groupee);
+    if (!g.passages.length) {
+      liste.replaceChildren(h('p', { class: 'vide' }, 'Aucun examen pour l’instant. Chaque candidat apparaîtra ici dès qu’il aura cliqué sur « Commencer le test ».'));
+    } else if (!visibles.length) {
+      liste.replaceChildren(h('p', { class: 'vide' }, 'Aucun passage ne correspond à ce filtre ou à cette recherche.'));
+    } else if (groupee) {
+      liste.replaceChildren(...GROUPES.map(([cle, titre]) => groupePassages(cle, titre, visibles.filter((p) => p.cat === cle), d, !!recherche)));
+    } else {
+      liste.replaceChildren(...visibles.map((p) => blocPassage(p, d)));
+    }
+    if (montrer) {
+      g.montrer = null;
+      const bloc = liste.querySelector('[data-passage="' + CSS.escape(montrer.id) + '"]');
+      if (bloc) {
+        (bloc.querySelector('.decision') || bloc).scrollIntoView({ block: 'center', behavior: mouvementReduit.matches ? 'auto' : 'smooth' });
+        (bloc.querySelector('.decision .segment[aria-pressed="true"]') || bloc.querySelector('.p-ligne')).focus({ preventScroll: true });
+      }
+    }
+    if (g.decisionOk) { // le passage décidé n’est plus dans le filtre choisi : on confirme au-dessus de la liste
+      statutListe((montrer ? montrer.prenom + ' ' + montrer.nom + ' · ' : '') + g.decisionOk.texte);
+      g.decisionOk = null;
+    }
+  }
+
+  let minuteurStatutListe = 0;
+
+  function statutListe(texte) {
+    const s = $('g-statut');
+    s.textContent = texte;
+    s.hidden = false;
+    clearTimeout(minuteurStatutListe);
+    minuteurStatutListe = setTimeout(() => { s.hidden = true; }, 5000);
+    s.scrollIntoView({ block: 'nearest', behavior: mouvementReduit.matches ? 'auto' : 'smooth' });
+  }
+
+  // Un groupe de la liste (Triche ?, En cours, Réussis…) : en-tête cliquable pour le replier.
+  function groupePassages(cle, titre, passages, d, recherche) {
+    const g = etat.gerance;
+    if (!passages.length) return '';
+    const replie = !recherche && g.replis.has(cle); // une recherche montre toujours ce qu’elle trouve
+    const aVerifier = cle === 'triche' ? passages.filter((p) => !p.resultatGerance).length : 0;
+    const aide = cle === 'triche'
+      ? (aVerifier ? aVerifier + ' à vérifier · ' + SEUIL_TRICHE : 'triche confirmée par la gérance')
+      : '';
+    const corpsId = 'groupe-' + cle;
+    return h('section', { class: 'groupe t-' + cle },
+      h('button', {
+        type: 'button', class: 'groupe-tete', 'aria-expanded': String(!replie), 'aria-controls': corpsId,
+        onclick: () => {
+          if (g.replis.has(cle)) g.replis.delete(cle); else g.replis.add(cle);
+          ecrireReplis(g.replis);
+          rendreListe();
+        },
+      },
+        h('span', { class: 'groupe-titre' }, titre),
+        h('span', { class: 'groupe-nb' }, passages.length),
+        aide && h('span', { class: 'groupe-aide' }, aide),
+        h('span', { class: 'groupe-trait', 'aria-hidden': 'true' }),
+        h('span', { class: 'chevron', 'aria-hidden': 'true' }, '›')),
+      h('div', { class: 'groupe-corps', id: corpsId, hidden: replie }, passages.map((p) => blocPassage(p, d))));
+  }
+
+  function initiales(p) {
+    return ((p.prenom || '').charAt(0) + (p.nom || '').charAt(0)).toUpperCase() || '?';
+  }
+
+  function blocPassage(p, d) {
+    const g = etat.gerance;
+    const ouvert = g.ouvert === p.id;
+    const termine = p.statut === 'Terminé';
+    const teinte = p.teinte;
+    const signalements = [p.sorties > 0 ? p.sorties + ' sortie' + (p.sorties > 1 ? 's' : '') + ' de page' : '', p.alertes].filter(Boolean).join(' · ');
+    const elims = termine ? p.detail.filter((r) => r.type === 'elim') : [];
+    const sous = [dateCourte(p.debut), p.nbTentatives > 1 ? 'tentative ' + p.tentative + '/' + p.nbTentatives : ''].filter(Boolean).join(' · ');
+    const ligne = h('button', {
+      type: 'button', class: 'p-ligne', 'aria-expanded': String(ouvert),
+      onclick: () => { g.ouvert = ouvert ? null : p.id; g.aSupprimer = null; g.brouillon = null; rendreListe(); },
+    },
+      h('span', { class: 'p-avatar', 'aria-hidden': 'true' }, initiales(p)),
+      h('span', { class: 'p-qui' }, h('strong', null, p.prenom + ' ' + p.nom), h('small', null, sous)),
+      h('span', { class: 'p-score' }, termine && !p.arrete
+        ? [String(p.score), h('small', null, ' /' + d.nbQuestions)]
+        : h('small', null, p.arrete ? 'arrêté' : '—')),
+      h('span', { class: 'p-elim', title: termine ? 'Éliminatoires : ' + p.elim + '/' + elims.length : null },
+        elims.map((r) => h('i', { class: r.correct ? null : 'ko' })),
+        termine ? h('span', { class: 'sr' }, 'Éliminatoires : ' + p.elim + ' sur ' + elims.length) : ''),
+      h('span', { class: 'pill ' + teinte, title: p.resultatGerance ? 'Résultat choisi par la gérance' : p.suspect ? p.sorties + ' sorties de page' : null },
+        p.affiche, p.resultatGerance && h('span', { class: 'pill-decide', 'aria-hidden': 'true' }, '✎'),
+        p.resultatGerance && h('span', { class: 'sr' }, ' (décision de la gérance)')),
+      h('span', { class: 'saut', 'aria-hidden': 'true' }),
+      h('span', { class: 'p-duree' }, termine ? duree(p.duree) : ''),
+      h('span', { class: 'p-alerte', title: signalements || null }, signalements ? [h('span', { 'aria-hidden': 'true' }, '⚠'), h('span', { class: 'sr' }, signalements)] : ''),
+      h('span', { class: 'chevron', 'aria-hidden': 'true' }, '›'));
+    const bloc = h('div', { class: 'passage ' + teinte + (ouvert ? ' ouvert' : ''), 'data-passage': p.id }, ligne);
+    if (ouvert) bloc.append(detailPassage(p));
+    return bloc;
+  }
+
+  function meta(terme, valeur) {
+    return h('div', null, h('dt', null, terme), h('dd', null, valeur));
+  }
+
+  // Sorties de page regroupées par question (clé : rang de la question à partir de 0, -1 = compte à rebours).
+  function sortiesParQuestion(p) {
+    const parQ = new Map();
+    (Array.isArray(p.sortiesDetail) ? p.sortiesDetail : []).forEach((s) => {
+      const e = parQ.get(s.q) || { q: s.q, n: 0, ms: 0, inconnu: false };
+      e.n += 1;
+      if (typeof s.ms === 'number') e.ms += s.ms;
+      else e.inconnu = true; // le candidat n’était pas encore revenu sur la page à l’envoi
+      parQ.set(s.q, e);
+    });
+    return parQ;
+  }
+
+  function texteSorties(p, parQ) {
+    if (!p.sorties) return 'Aucune';
+    if (!parQ.size) return p.sorties + ' (questions non notées)'; // passages d’avant le suivi par question
+    const ou = Array.from(parQ.values()).sort((a, b) => a.q - b.q)
+      .map((e) => (e.q < 0 ? 'compte à rebours' : 'question ' + (e.q + 1)) + (e.n > 1 ? ' ×' + e.n : ''));
+    return p.sorties + ' : ' + ou.join(', ');
+  }
+
+  function tempsDehors(e) {
+    if (e.inconnu) return e.ms >= 1000 ? 'au moins ' + duree(e.ms / 1000) : 'durée inconnue';
+    return e.ms < 1000 ? 'moins d’1 s' : duree(e.ms / 1000);
+  }
+
+  // Ce que donne la correction seule, sans la décision de la gérance.
+  function texteCalcule(p) {
+    if (p.statut !== 'Terminé') return p.calcule === 'Interrompu' ? 'examen interrompu, jamais envoyé' : 'examen en cours';
+    const score = p.arrete ? 'arrêté aux éliminatoires' : p.score + '/' + etat.gerance.donnees.nbQuestions;
+    return (p.resultat || 'Terminé') + ' (' + score + ')' + (p.suspect ? ', signalé « Triche ? »' : '');
+  }
+
+  function detailPassage(p) {
+    const g = etat.gerance;
+    const termine = p.statut === 'Terminé';
+    const parQ = sortiesParQuestion(p);
+    const detail = h('div', { class: 'p-detail' },
+      h('dl', { class: 'meta' },
+        meta('Référence', h('code', null, p.id)),
+        meta('Début', dateLongue(p.debut)),
+        meta('Fin', dateLongue(p.fin)),
+        meta('Durée', termine ? duree(p.duree) : '—'),
+        meta('Temps par question', p.secondes ? p.secondes + ' s (éliminatoires : ' + (p.secondes + bonusElim(g.donnees)) + ' s)' : '—'),
+        meta('Sorties de page', texteSorties(p, parQ))));
+
+    if (p.suspect && !p.resultatGerance) {
+      detail.append(h('p', { class: 'alerte triche' }, h('span', { 'aria-hidden': 'true' }, '疑'),
+        h('span', null, h('strong', null, 'Triche ? '), p.sorties + ' sorties de page pendant l’examen. ' +
+          'Regarde à quelles questions et combien de temps, puis choisis le résultat à retenir.')));
+    }
+    if (p.alertes) detail.append(h('p', { class: 'alerte' }, h('span', { 'aria-hidden': 'true' }, '⚠'), h('span', null, p.alertes)));
+    if (p.arrete) {
+      detail.append(h('p', { class: 'alerte' }, h('span', { 'aria-hidden': 'true' }, '断'),
+        h('span', null, 'Examen arrêté net : mauvaise réponse à la question éliminatoire n°' + p.detail.length + '. Les questions suivantes n’ont pas été posées.')));
+    }
+    if (p.calcule !== 'En cours' || p.resultatGerance) detail.append(blocDecision(p));
+
+    if (!termine) {
+      detail.append(h('p', { class: 'note' }, p.calcule === 'Interrompu'
+        ? 'Examen commencé mais jamais envoyé (page fermée ou connexion perdue). Aucune réponse n’a été enregistrée.'
+        : 'Le candidat est en train de passer l’examen. Actualisez dans quelques minutes.'));
+    } else {
+      const themes = {};
+      p.detail.forEach((r) => {
+        if (r.type === 'elim') return;
+        const t = themes[r.theme] || (themes[r.theme] = { ok: 0, n: 0 });
+        t.n += 1;
+        if (r.correct) t.ok += 1;
+      });
+      if (Object.keys(themes).length) {
+        detail.append(h('div', { class: 'themes' }, h('span', { class: 'themes-lib' }, 'Par thème'),
+          Object.keys(themes).map((t) => h('span', { class: 'theme-chip' + (themes[t].ok < themes[t].n ? ' faible' : '') }, t + ' ', h('b', null, themes[t].ok + '/' + themes[t].n)))));
+      }
+      detail.append(h('ol', { class: 'reponses' }, p.detail.map((r, i) => ligneReponse(r, i, parQ.get(i)))));
+    }
+
+    const actions = h('div', { class: 'detail-actions' });
+    if (g.aSupprimer === p.id) {
+      actions.append(
+        h('span', { class: 'confirmer' }, 'Supprimer définitivement ce passage ?'),
+        h('button', { type: 'button', class: 'btn btn-sobre', onclick: () => { g.aSupprimer = null; rendreListe(); } }, 'Annuler'),
+        h('button', { type: 'button', class: 'btn btn-danger plein', onclick: (ev) => supprimer(p.id, ev.currentTarget) }, 'Supprimer'));
+    } else {
+      actions.append(h('button', { type: 'button', class: 'btn btn-danger', onclick: () => { g.aSupprimer = p.id; rendreListe(); } }, 'Supprimer ce passage'));
+    }
+    detail.append(actions);
+    return detail;
+  }
+
+  // Changer le résultat d’un passage. La décision passe avant le résultat calculé, qui reste gardé :
+  // « Revenir au résultat calculé » efface la décision.
+  function blocDecision(p) {
+    const g = etat.gerance;
+    if (!g.brouillon || g.brouillon.id !== p.id) g.brouillon = { id: p.id, resultat: p.resultatGerance || null, note: p.noteGerance || '' };
+    const b = g.brouillon;
+    const statut = h('p', { class: 'decision-statut', role: 'status' });
+    if (g.decisionOk && g.decisionOk.id === p.id) {
+      statut.textContent = g.decisionOk.texte;
+      g.decisionOk = null;
+      setTimeout(() => { statut.textContent = ''; }, 5000);
+    }
+    const enregistrer = h('button', { type: 'button', class: 'btn btn-chakra',
+      onclick: () => decider(p, b.resultat, b.note, enregistrer, statut) }, 'Enregistrer');
+    const majBouton = () => {
+      enregistrer.disabled = !b.resultat || (b.resultat === p.resultatGerance && b.note.trim() === (p.noteGerance || ''));
+    };
+    const choix = h('div', { class: 'segments', role: 'group', 'aria-label': 'Résultat à retenir' },
+      RESULTATS_GERANCE.map(([valeur, cle]) => h('button', {
+        type: 'button', class: 'segment t-' + cle, 'aria-pressed': String(b.resultat === valeur),
+        onclick: (ev) => {
+          b.resultat = valeur;
+          Array.from(choix.children).forEach((s) => s.setAttribute('aria-pressed', String(s === ev.currentTarget)));
+          majBouton();
+        },
+      }, valeur)));
+    const motif = h('label', { class: 'champ decision-motif' },
+      h('input', { type: 'text', maxlength: 300, placeholder: ' ', value: b.note, autocomplete: 'off',
+        oninput: (ev) => { b.note = ev.target.value; majBouton(); } }),
+      h('span', null, 'Motif (facultatif)'));
+    majBouton();
+    return h('div', { class: 'decision' },
+      h('div', { class: 'decision-tete' },
+        h('h4', null, p.resultatGerance ? 'Résultat retenu par la gérance' : 'Changer le résultat'),
+        h('span', { class: 'note' }, 'Calculé : ' + texteCalcule(p) + (p.decideLe ? ' · décision du ' + dateCourte(p.decideLe) : ''))),
+      choix,
+      h('div', { class: 'decision-ligne' }, motif,
+        p.resultatGerance && h('button', { type: 'button', class: 'btn btn-sobre',
+          onclick: (ev) => decider(p, null, '', ev.currentTarget, statut) }, 'Revenir au résultat calculé'),
+        enregistrer),
+      statut);
+  }
+
+  async function decider(p, resultat, note, bouton, statut) {
+    const g = etat.gerance;
+    bouton.disabled = true;
+    statut.classList.remove('ko');
+    statut.textContent = 'Enregistrement…';
+    try {
+      await appel('modifier_resultat', { p_code: g.code, p_id: p.id, p_resultat: resultat, p_note: resultat ? note.trim() : '' });
+      g.brouillon = null;
+      g.decisionOk = { id: p.id, texte: resultat ? '✓ Résultat enregistré : ' + resultat + '.' : '✓ Retour au résultat calculé.' };
+      g.montrer = p.id;
+      await actualiser();
+    } catch (e) {
+      bouton.disabled = false;
+      statut.classList.add('ko');
+      statut.textContent = /pas encore installée/.test(e.message)
+        ? 'Fonction pas encore activée : relance schema.sql dans Supabase (SQL Editor → Run).'
+        : 'Enregistrement impossible : ' + e.message;
+    }
+  }
+
+  // Une question du passage : les choix dans l’ordre où le candidat les a vus, sa réponse et la bonne,
+  // et les sorties de page faites pendant cette question.
+  function ligneReponse(r, i, sortie) {
+    const vide = r.reponse == null;
+    const verdict = vide ? 'Sans réponse' : r.correct ? 'Bonne réponse' : 'Mauvaise réponse';
+    let corps;
+    if (Array.isArray(r.options) && r.options.length) {
+      corps = h('ol', { class: 'rep-options' }, r.options.map((o, k) => {
+        const choisie = r.choix === k;
+        const bonne = o === r.bonne;
+        return h('li', { class: 'rep-option' + (bonne ? ' bonne' : '') + (choisie ? ' choisie' : '') },
+          h('span', { class: 'rep-lettre', 'aria-hidden': 'true' }, LETTRES[k]),
+          h('span', { class: 'rep-texte' }, typo(o)),
+          choisie ? h('span', { class: 'rep-tag' }, (bonne ? '✓' : '✗') + ' Réponse donnée')
+            : bonne ? h('span', { class: 'rep-tag' }, 'Bonne réponse') : null);
+      }));
+    } else {
+      corps = [
+        h('p', { class: 'rep-r' },
+          h('span', { 'aria-hidden': 'true' }, vide ? '–' : r.correct ? '✓' : '✗'),
+          h('span', null, vide ? 'Sans réponse' : typo(r.reponse))),
+        !r.correct && h('p', { class: 'rep-bonne' }, 'Bonne réponse : ', h('strong', null, typo(r.bonne))),
+      ];
+    }
+    return h('li', { class: 'rep ' + (vide ? 'rep-vide' : r.correct ? 'rep-ok' : 'rep-ko') + (sortie ? ' rep-quittee' : '') },
+      h('span', { class: 'rep-num' }, deux(i + 1)),
+      h('div', { class: 'rep-tete' },
+        r.type === 'elim' && h('span', { class: 'badge-elim' }, 'Éliminatoire'),
+        h('span', { class: 'q-theme' }, r.theme),
+        h('span', { class: 'rep-verdict' }, verdict),
+        sortie && h('span', { class: 'rep-sortie', title: 'Temps passé hors de la page pendant cette question' },
+          '⚠ Page quittée' + (sortie.n > 1 ? ' ×' + sortie.n : '') + ' · ' + tempsDehors(sortie)),
+        h('span', { class: 'rep-temps' }, vide ? 'Temps écoulé' : secondes(r.ms))),
+      h('p', { class: 'rep-q' }, typo(r.question)),
+      corps);
+  }
+
+  async function supprimer(id, bouton) {
+    const g = etat.gerance;
+    bouton.disabled = true;
+    bouton.textContent = 'Suppression…';
+    try {
+      await appel('supprimer_passage', { p_code: g.code, p_id: id });
+      g.aSupprimer = null;
+      g.ouvert = null;
+      await actualiser();
+    } catch (e) {
+      bouton.disabled = false;
+      bouton.textContent = 'Supprimer';
+      montrerErreur('g-erreur', 'Suppression impossible : ' + e.message);
+    }
+  }
+
+  // ── Gérance : banque de questions ─────────────────────────────────────────
+  const BANQUE_ABSENTE = 'La banque de questions n’est pas encore activée : relance schema.sql dans Supabase (SQL Editor → Run).';
+  let minuteurStatut = 0;
+
+  async function chargerBanque() {
+    const g = etat.gerance;
+    if (!g.code) return;
+    try {
+      const d = await appel('lire_questions', { p_code: g.code });
+      g.questions = d.questions || [];
+      g.banqueErreur = null;
+    } catch (e) {
+      g.questions = null;
+      g.banqueErreur = /pas encore installée/.test(e.message) ? BANQUE_ABSENTE : e.message;
+    }
+    rendreBanque();
+  }
+
+  function montrerStatut(texte) {
+    const s = $('b-statut');
+    s.textContent = texte;
+    s.hidden = false;
+    clearTimeout(minuteurStatut);
+    minuteurStatut = setTimeout(() => { s.hidden = true; }, 4000);
+  }
+
+  // Combien de fois chaque question a été posée et réussie (examens terminés).
+  function statsParQuestion() {
+    const stats = new Map();
+    (etat.gerance.passages || []).forEach((p) => {
+      if (p.statut !== 'Terminé') return;
+      p.detail.forEach((r) => {
+        const cle = r.qid || 'texte:' + r.question;
+        const s = stats.get(cle) || { n: 0, ok: 0 };
+        s.n += 1;
+        if (r.correct) s.ok += 1;
+        stats.set(cle, s);
+      });
+    });
+    return stats;
+  }
+
+  function rendreBanque() {
+    const g = etat.gerance;
+    const alerte = $('b-alerte');
+    if (!g.questions) {
+      $('btn-ajouter').disabled = true;
+      $('b-listes').replaceChildren();
+      $('b-themes').replaceChildren();
+      $('b-liste').replaceChildren(g.banqueErreur ? '' : h('p', { class: 'vide' }, 'Chargement de la banque de questions…'));
+      alerte.textContent = g.banqueErreur || '';
+      alerte.hidden = !g.banqueErreur;
+      return;
+    }
+    $('btn-ajouter').disabled = false;
+    const d = g.donnees || etat.infos;
+    const parListe = { std: g.questions.filter((q) => q.type === 'std'), elim: g.questions.filter((q) => q.type === 'elim') };
+    const actives = (liste) => parListe[liste].filter((q) => q.actif).length;
+
+    $('b-listes').replaceChildren(...[['std', 'Non éliminatoires'], ['elim', 'Éliminatoires']].map(([cle, libelle]) => h('button', {
+      type: 'button', class: 'segment' + (cle === 'elim' ? ' rouge' : ''), 'aria-pressed': String(g.liste === cle),
+      onclick: () => { g.liste = cle; g.theme = 'tous'; g.qASupprimer = null; rendreBanque(); },
+    }, libelle, h('b', null, parListe[cle].length))));
+
+    const manques = [];
+    if (actives('std') < d.nbQuestions) manques.push('au moins ' + d.nbQuestions + ' questions non éliminatoires actives (il y en a ' + actives('std') + ')');
+    if (actives('elim') < d.nbElim) manques.push('au moins ' + d.nbElim + ' questions éliminatoires actives (il y en a ' + actives('elim') + ')');
+    alerte.textContent = manques.length ? 'Attention : il faut ' + manques.join(' et ') + ', sinon les examens auront moins de questions.' : '';
+    alerte.hidden = !manques.length;
+
+    const questions = parListe[g.liste];
+    const themes = Array.from(new Set(questions.map((q) => q.theme))).sort((a, b) => a.localeCompare(b, 'fr'));
+    if (g.theme !== 'tous' && !themes.includes(g.theme)) g.theme = 'tous';
+    $('b-themes').replaceChildren(...(themes.length > 1 ? ['tous'].concat(themes) : []).map((t) => h('button', {
+      type: 'button', class: 'chip', 'aria-pressed': String(g.theme === t),
+      onclick: () => { g.theme = t; rendreBanque(); },
+    }, t === 'tous' ? 'Tous les thèmes' : t, h('b', null, t === 'tous' ? questions.length : questions.filter((q) => q.theme === t).length))));
+
+    const recherche = normaliser(g.rechercheQ);
+    const visibles = questions.filter((q) => (g.theme === 'tous' || q.theme === g.theme) &&
+      (!recherche || normaliser([q.id, q.theme, q.texte, q.bonne].concat(q.fausses).join(' ')).includes(recherche)));
+    const stats = statsParQuestion();
+    $('b-liste').replaceChildren(...(visibles.length
+      ? visibles.map((q) => carteQuestion(q, stats))
+      : [h('p', { class: 'vide' }, questions.length ? 'Aucune question ne correspond à cette recherche.' : 'Aucune question dans cette liste pour l’instant.')]));
+  }
+
+  function carteQuestion(q, stats) {
+    const g = etat.gerance;
+    const s = stats.get(q.id) || stats.get('texte:' + q.texte);
+    const actions = h('div', { class: 'qc-actions' });
+    if (g.qASupprimer === q.id) {
+      actions.append(
+        h('span', { class: 'qc-confirmer' }, 'Supprimer définitivement cette question ? Les résultats déjà enregistrés la gardent.'),
+        h('button', { type: 'button', class: 'btn btn-sobre petit', onclick: () => { g.qASupprimer = null; rendreBanque(); } }, 'Annuler'),
+        h('button', { type: 'button', class: 'btn btn-danger plein petit', onclick: (ev) => supprimerQuestion(q.id, ev.currentTarget) }, 'Supprimer'));
+    } else {
+      actions.append(
+        h('button', { type: 'button', class: 'lien', onclick: () => ouvrirEditeur(q) }, 'Modifier'),
+        h('button', { type: 'button', class: 'lien', onclick: (ev) => basculerActif(q, ev.currentTarget) }, q.actif ? 'Désactiver' : 'Réactiver'),
+        h('button', { type: 'button', class: 'lien danger', onclick: () => { g.qASupprimer = q.id; rendreBanque(); } }, 'Supprimer'));
+    }
+    return h('article', { class: 'qc' + (q.actif ? '' : ' inactive') },
+      h('div', { class: 'qc-tete' },
+        h('span', { class: 'qc-id' }, q.id),
+        q.type === 'elim' && h('span', { class: 'badge-elim' }, 'Éliminatoire'),
+        h('span', { class: 'q-theme' }, q.theme),
+        !q.actif && h('span', { class: 'pill t-interrompu' }, 'Désactivée'),
+        h('span', { class: 'qc-stat' }, s ? 'Posée ' + s.n + ' fois · ' + Math.round((100 * s.ok) / s.n) + ' % de réussite' : 'Jamais posée')),
+      h('p', { class: 'qc-texte' }, typo(q.texte)),
+      h('ul', { class: 'qc-choix' },
+        h('li', { class: 'ok' }, h('span', { 'aria-hidden': 'true' }, '✓'), h('span', null, h('span', { class: 'sr' }, 'Bonne réponse : '), typo(q.bonne))),
+        q.fausses.map((f) => h('li', null, h('span', { 'aria-hidden': 'true' }, '✗'), h('span', null, h('span', { class: 'sr' }, 'Mauvaise réponse : '), typo(f))))),
+      actions);
+  }
+
+  function ouvrirEditeur(q) {
+    const g = etat.gerance;
+    const ed = $('editeur');
+    g.edition = q ? q.id : 'nouvelle';
+    ed.reset();
+    cacherErreur('ed-erreur');
+    $('editeur-titre').textContent = q ? 'Modifier la question' : 'Nouvelle question';
+    $('editeur-id').textContent = q ? q.id : '';
+    $('editeur-id').hidden = !q;
+    const type = q ? q.type : g.liste;
+    ed.querySelector('input[name="ed-type"][value="' + type + '"]').checked = true;
+    $('ed-theme').value = q ? q.theme : g.theme !== 'tous' ? g.theme : '';
+    $('ed-texte').value = q ? q.texte : '';
+    $('ed-bonne').value = q ? q.bonne : '';
+    ['ed-f1', 'ed-f2', 'ed-f3'].forEach((id, i) => { $(id).value = q ? q.fausses[i] || '' : ''; });
+    $('ed-actif').checked = q ? q.actif : true;
+    $('ed-tri').checked = q ? q.triNum : false;
+    $('ed-themes').replaceChildren(...Array.from(new Set((g.questions || []).map((x) => x.theme))).map((t) => h('option', { value: t })));
+    ed.hidden = false;
+    ed.scrollIntoView({ behavior: mouvementReduit.matches ? 'auto' : 'smooth', block: 'start' });
+    $('ed-texte').focus({ preventScroll: true });
+  }
+
+  function fermerEditeur() {
+    etat.gerance.edition = null;
+    $('editeur').hidden = true;
+  }
+
+  $('btn-ajouter').addEventListener('click', () => ouvrirEditeur(null));
+  $('ed-annuler').addEventListener('click', fermerEditeur);
+  $('b-recherche').addEventListener('input', (ev) => {
+    etat.gerance.rechercheQ = ev.target.value;
+    rendreBanque();
+  });
+  $('editeur').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const g = etat.gerance;
+    const question = {
+      id: g.edition && g.edition !== 'nouvelle' ? g.edition : null,
+      type: $('editeur').querySelector('input[name="ed-type"]:checked').value,
+      theme: $('ed-theme').value,
+      texte: $('ed-texte').value,
+      bonne: $('ed-bonne').value,
+      fausses: [$('ed-f1').value, $('ed-f2').value, $('ed-f3').value],
+      actif: $('ed-actif').checked,
+      triNum: $('ed-tri').checked,
+    };
+    cacherErreur('ed-erreur');
+    const bouton = $('ed-enregistrer');
+    bouton.disabled = true;
+    bouton.textContent = 'Enregistrement…';
+    try {
+      const res = await appel('enregistrer_question', { p_code: g.code, p_question: question });
+      fermerEditeur();
+      g.liste = question.type;
+      g.rechercheQ = '';
+      $('b-recherche').value = '';
+      await chargerBanque();
+      montrerStatut('Question ' + res.id + (question.id ? ' modifiée.' : ' ajoutée à la banque.'));
+    } catch (e) {
+      montrerErreur('ed-erreur', e.message);
+    } finally {
+      bouton.disabled = false;
+      bouton.textContent = 'Enregistrer la question';
+    }
+  });
+
+  async function basculerActif(q, bouton) {
+    bouton.disabled = true;
+    try {
+      await appel('enregistrer_question', { p_code: etat.gerance.code, p_question: Object.assign({}, q, { actif: !q.actif }) });
+      await chargerBanque();
+      montrerStatut('Question ' + q.id + (q.actif ? ' désactivée : elle ne sera plus tirée.' : ' réactivée.'));
+    } catch (e) {
+      bouton.disabled = false;
+      montrerErreur('g-erreur', e.message);
+    }
+  }
+
+  async function supprimerQuestion(id, bouton) {
+    const g = etat.gerance;
+    bouton.disabled = true;
+    bouton.textContent = 'Suppression…';
+    try {
+      await appel('supprimer_question', { p_code: g.code, p_id: id });
+      g.qASupprimer = null;
+      if (g.edition === id) fermerEditeur();
+      await chargerBanque();
+      montrerStatut('Question ' + id + ' supprimée.');
+    } catch (e) {
+      bouton.disabled = false;
+      bouton.textContent = 'Supprimer';
+      montrerErreur('g-erreur', 'Suppression impossible : ' + e.message);
+    }
+  }
+
+  // ── Gérance : réglages (temps par question) ───────────────────────────────
+  const TEMPS_RAPIDES = [10, 15, 20, 30, 45];
+  let minuteurTemps = 0;
+
+  function rendreReglages() {
+    const g = etat.gerance;
+    g.secondesEnregistrees = (g.donnees || etat.infos).secondes;
+    cacherErreur('erreur-temps');
+    majCurseur(g.secondesEnregistrees);
+    rendreReveil();
+  }
+
+  // Dernière écriture de la tâche GitHub « Garder la base éveillée » (reveil_base) :
+  // vert si elle date de moins de 2 jours, ambre jusqu’à 5 jours, rouge au-delà (pause à 7 jours).
+  const JOUR_MS = 24 * 60 * 60 * 1000;
+
+  function quand(ms) {
+    const jour = (t) => new Date(t).toDateString();
+    if (jour(ms) === jour(Date.now())) return 'aujourd’hui à ' + heure(ms);
+    if (jour(ms) === jour(Date.now() - JOUR_MS)) return 'hier à ' + heure(ms);
+    return 'le ' + dateCourte(ms).replace(' · ', ' à ');
+  }
+
+  function rendreReveil() {
+    const d = etat.gerance.donnees;
+    const ms = d && typeof d.reveil === 'number' ? d.reveil : null;
+    const age = ms ? Date.now() - ms : 0;
+    const bloc = $('reveil');
+    bloc.classList.remove('reveil-ok', 'reveil-vieux', 'reveil-ko');
+    if (ms) bloc.classList.add(age < 2 * JOUR_MS ? 'reveil-ok' : age < 5 * JOUR_MS ? 'reveil-vieux' : 'reveil-ko');
+    $('reveil-texte').textContent = ms
+      ? 'Dernier réveil : ' + quand(ms) + '.' + (age >= 2 * JOUR_MS ? ' C’est ancien : regarde l’onglet Actions du dépôt GitHub.' : '')
+      : d && 'reveil' in d
+        ? 'Aucun réveil enregistré pour l’instant : la tâche passe chaque matin vers 6 h (7 h en été).'
+        : 'Relance schema.sql dans Supabase pour voir ici l’heure du dernier réveil.';
+  }
+
+  function majCurseur(valeur) {
+    const g = etat.gerance;
+    const v = Math.max(5, Math.min(45, Math.round(Number(valeur) || 20)));
+    const curseur = $('temps-curseur');
+    curseur.value = v;
+    curseur.style.setProperty('--pct', (((v - 5) / 40) * 100).toFixed(1) + '%');
+    $('temps-valeur').textContent = v;
+    const d = g.donnees || etat.infos;
+    const bonus = bonusElim(d);
+    $('temps-total').textContent = 'Les ' + d.nbElim + ' questions éliminatoires, posées en premier, ont ' + bonus + ' s de plus : ' + (v + bonus) + ' s. '
+      + 'Durée maximale d’un examen : ' + duree(d.nbElim * (v + bonus) + d.nbQuestions * v) + '.';
+    const modifie = v !== g.secondesEnregistrees;
+    $('temps-enregistrer').disabled = !modifie;
+    $('temps-annuler').disabled = !modifie;
+    $('temps-presets').replaceChildren(h('span', { class: 'presets-lib' }, 'Choix rapides'),
+      ...TEMPS_RAPIDES.map((s) => h('button', {
+        type: 'button', class: 'chip', 'aria-pressed': String(s === v), onclick: () => majCurseur(s),
+      }, s + ' s')));
+  }
+
+  $('temps-curseur').addEventListener('input', (ev) => majCurseur(ev.target.value));
+  $('temps-annuler').addEventListener('click', () => majCurseur(etat.gerance.secondesEnregistrees));
+
+  $('form-temps').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const g = etat.gerance;
+    const bouton = $('temps-enregistrer');
+    cacherErreur('erreur-temps');
+    bouton.disabled = true;
+    bouton.textContent = 'Enregistrement…';
+    try {
+      const res = await appel('modifier_reglages', { p_code: g.code, p_reglages: { secondes: Number($('temps-curseur').value) } });
+      g.secondesEnregistrees = res.secondes;
+      if (g.donnees) g.donnees.secondes = res.secondes;
+      etat.infos.secondes = res.secondes;
+      majInfos();
+      const statut = $('statut-temps');
+      statut.textContent = 'Enregistré : ' + res.secondes + ' secondes par question pour les prochains examens.';
+      statut.hidden = false;
+      clearTimeout(minuteurTemps);
+      minuteurTemps = setTimeout(() => { statut.hidden = true; }, 5000);
+    } catch (e) {
+      montrerErreur('erreur-temps', /pas encore installée/.test(e.message)
+        ? 'Le réglage du temps n’est pas encore activé : relance schema.sql dans Supabase (SQL Editor → Run).'
+        : e.message);
+    } finally {
+      bouton.textContent = 'Enregistrer';
+      majCurseur($('temps-curseur').value);
+    }
+  });
+
+  // ── Sable du désert ───────────────────────────────────────────────────────
+  function sable() {
+    const toile = $('sable');
+    if (!toile.getContext || mouvementReduit.matches) return;
+    const ctx = toile.getContext('2d');
+    let largeur = 0;
+    let hauteur = 0;
+    let ratio = 1;
+    let grains = [];
+    let raf = 0;
+    const nouveau = (partout) => ({
+      x: Math.random() * largeur,
+      y: partout ? Math.random() * hauteur : hauteur + 8 * ratio,
+      r: (Math.random() * 1.3 + 0.35) * ratio,
+      vx: (Math.random() * 0.38 + 0.1) * ratio,
+      vy: -(Math.random() * 0.2 + 0.04) * ratio,
+      a: Math.random() * 0.45 + 0.12,
+      p: Math.random() * Math.PI * 2,
+    });
+    function dimensionner() {
+      ratio = Math.min(window.devicePixelRatio || 1, 2);
+      largeur = toile.width = Math.round(window.innerWidth * ratio);
+      hauteur = toile.height = Math.round(window.innerHeight * ratio);
+      const n = Math.round(Math.min(90, (window.innerWidth * window.innerHeight) / 15000));
+      grains = Array.from({ length: n }, () => nouveau(true));
+    }
+    function dessiner() {
+      ctx.clearRect(0, 0, largeur, hauteur);
+      const calme = document.body.classList.contains('en-examen') ? 0.45 : 1;
+      for (const g of grains) {
+        g.x += g.vx;
+        g.y += g.vy;
+        g.p += 0.02;
+        if (g.x > largeur + 10 || g.y < -10) {
+          const n = nouveau(false);
+          if (Math.random() < 0.5) {
+            n.x = -8 * ratio;
+            n.y = Math.random() * hauteur;
+          }
+          Object.assign(g, n);
+        }
+        ctx.globalAlpha = g.a * (0.65 + 0.35 * Math.sin(g.p)) * calme;
+        ctx.fillStyle = '#dcbb7c';
+        ctx.beginPath();
+        ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      raf = requestAnimationFrame(dessiner);
+    }
+    dimensionner();
+    dessiner();
+    window.addEventListener('resize', dimensionner);
+    document.addEventListener('visibilitychange', () => {
+      cancelAnimationFrame(raf);
+      if (!document.hidden) raf = requestAnimationFrame(dessiner);
+    });
+  }
+
+  // ── Démarrage ─────────────────────────────────────────────────────────────
+  mesurerTete();
+  sable();
+  if (client) {
+    appel('infos_examen').then((infos) => {
+      if (infos) {
+        etat.infos = infos;
+        majInfos();
+      }
+    }).catch(() => {});
+  } else {
+    const bandeau = $('bandeau');
+    bandeau.textContent = problemeConfig();
+    bandeau.hidden = false;
+  }
+})();
+</script>
+</body>
+</html>
